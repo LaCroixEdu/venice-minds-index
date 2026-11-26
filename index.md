@@ -1,5 +1,7 @@
-generated_at: 2026-11-26T22:58:24Z
+generated_at: 2026-11-26T23:25:01Z
 SCHEMA: v1
+audits: https://raw.githubusercontent.com/LaCroixEdu/venice-minds-index/main/audits/<id>.md
+fetch_failures: 0
 art	172	https://venice.ai/minds/category/art	https://raw.githubusercontent.com/LaCroixEdu/venice-minds-index/main/shards/art.jsonl
 photo_video	184	https://venice.ai/minds/category/photo_video	https://raw.githubusercontent.com/LaCroixEdu/venice-minds-index/main/shards/photo_video.jsonl
 music	65	https://venice.ai/minds/category/music	https://raw.githubusercontent.com/LaCroixEdu/venice-minds-index/main/shards/music.jsonl

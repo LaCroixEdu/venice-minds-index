@@ -109,6 +109,25 @@ def access_word(level: object, uses_credits: object) -> str | None:
     return "".join(parts) or None
 
 
+def merge_record(item: dict, old: dict | None, checked: str) -> dict | None:
+    """Refresh facts from the API. Audit fields belong to the audit pass.
+
+    Unchanged means `updated` and `description_hash` both match the previous
+    shard row: keep audit_status and audit_ref, keep first_seen, set
+    last_checked to this run. A changed or new row is pending with a null ref.
+    """
+    first = checked
+    if old and isinstance(old.get("first_seen"), str) and old["first_seen"]:
+        first = old["first_seen"]
+    rec = record_from_api(item, checked, first)
+    if rec is None or old is None:
+        return rec
+    if old.get("updated") == rec["updated"] and old.get("description_hash") == rec["description_hash"]:
+        rec["audit_status"] = old.get("audit_status", "pending")
+        rec["audit_ref"] = old["audit_ref"] if "audit_ref" in old else None
+    return rec
+
+
 def record_from_api(item: dict, checked: str, first_seen: str) -> dict | None:
     api_slug = item.get("slug")
     if not isinstance(api_slug, str) or not SLUG_RE.fullmatch(api_slug):
@@ -234,6 +253,53 @@ class Fetcher:
             handle.write(line)
 
 
+def ensure_audits(root: Path) -> None:
+    """Create audits/ if needed. Never delete or rewrite reports already there."""
+    audits = root / "audits"
+    audits.mkdir(exist_ok=True)
+    gitkeep = audits / ".gitkeep"
+    if not gitkeep.exists():
+        gitkeep.write_text("", encoding="utf-8")
+
+
+def load_seen(path: Path) -> set[tuple[str, str, str]]:
+    found: set[tuple[str, str, str]] = set()
+    if not path.exists():
+        return found
+    for line in path.read_text(encoding="utf-8").splitlines():
+        parts = line.split()
+        if len(parts) >= 3:
+            found.add((parts[0], parts[1], parts[2]))
+    return found
+
+
+def append_seen(path: Path, records: list[dict]) -> int:
+    """Append id, updated date, and description hash. Never rewrite earlier lines."""
+    existing = load_seen(path)
+    fresh: list[str] = []
+    for rec in records:
+        if rec.get("gone") is True:
+            continue
+        updated = rec.get("updated") or "-"
+        key = (rec["id"], str(updated), rec["description_hash"])
+        if key in existing:
+            continue
+        existing.add(key)
+        fresh.append(f"{key[0]}\t{key[1]}\t{key[2]}")
+    if not fresh:
+        return 0
+    needs_nl = False
+    if path.exists() and path.stat().st_size > 0:
+        with path.open("rb") as handle:
+            handle.seek(-1, 2)
+            needs_nl = handle.read(1) != b"\n"
+    with path.open("a", encoding="utf-8") as handle:
+        if needs_nl:
+            handle.write("\n")
+        handle.write("".join(line + "\n" for line in fresh))
+    return len(fresh)
+
+
 def load_previous(shard_dir: Path) -> dict[str, dict]:
     previous: dict[str, dict] = {}
     if not shard_dir.is_dir():
@@ -281,6 +347,7 @@ def main() -> int:
     state_dir = ROOT / "state"
     shard_dir.mkdir(parents=True, exist_ok=True)
     state_dir.mkdir(parents=True, exist_ok=True)
+    ensure_audits(ROOT)
     log_path = ROOT / "errors.log"
     log_path.write_text("", encoding="utf-8")
     fetcher = Fetcher(log_path)
@@ -332,21 +399,10 @@ def main() -> int:
                 skipped_log.append(f"https://venice.ai/minds/{api_slug}\t-\tempty description")
                 continue
             old = previous.get(api_slug)
-            updated = ymd(item.get("updatedAt"))
-            digest = description_hash(description)
-            if (
-                old
-                and old.get("updated") == updated
-                and old.get("description_hash") == digest
-                and old.get("gone") is not True
-            ):
-                rec = old
-            else:
-                first = old.get("first_seen") if old else checked
-                rec = record_from_api(item, checked, first)
-                if rec is None:
-                    skipped_log.append(f"https://venice.ai/minds/{api_slug}\t-\trejected record")
-                    continue
+            rec = merge_record(item, old, checked)
+            if rec is None:
+                skipped_log.append(f"https://venice.ai/minds/{api_slug}\t-\trejected record")
+                continue
             if api_slug in current_ids:
                 continue
             current_ids.add(api_slug)
@@ -372,13 +428,8 @@ def main() -> int:
         text = "".join(dump_line(rec) + "\n" for rec in rows)
         path.write_text(text, encoding="utf-8")
 
-    seen_lines = []
-    for rows in written.values():
-        for rec in rows:
-            if rec.get("gone") is True:
-                continue
-            seen_lines.append(f"{rec['id']}\t{rec['updated']}\t{rec['description_hash']}")
-    (state_dir / "seen.txt").write_text("\n".join(seen_lines) + ("\n" if seen_lines else ""), encoding="utf-8")
+    seen_records = [rec for rows in written.values() for rec in rows]
+    appended = append_seen(state_dir / "seen.txt", seen_records)
 
     if skipped_log:
         with log_path.open("a", encoding="utf-8") as handle:
@@ -386,9 +437,12 @@ def main() -> int:
                 handle.write(line + "\n")
 
     owner_repo = "LaCroixEdu/venice-minds-index"
+    catalog_root = f"https://raw.githubusercontent.com/{owner_repo}/main/"
     lines = [
         f"generated_at: {checked}",
         "SCHEMA: v1",
+        f"audits: {catalog_root}audits/<id>.md",
+        f"fetch_failures: {fetcher.failures}",
     ]
     for name in list(expected) + [n for n in written if n not in expected]:
         count = sum(1 for rec in written.get(name, []) if rec.get("gone") is not True)
@@ -399,6 +453,7 @@ def main() -> int:
 
     total = sum(counts.values())
     print(f"TOTAL\t{total}")
+    print(f"SEEN_APPENDED\t{appended}")
     print(f"FAILURES\t{fetcher.failures}")
     print(f"SKIPPED\t{len(skipped_log)}")
     print(f"CAP\t{','.join(cap_hit) if cap_hit else '-'}")

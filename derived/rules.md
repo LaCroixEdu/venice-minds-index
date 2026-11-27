@@ -1,9 +1,49 @@
 # Правила производных фасетов
 
-rules: v1
+rules: v2
 rules_date: 2026-11-27
 
+Действует v2. Текст v1 ниже не удалён. Где разделы расходятся, верна v2. Схема строки, пути и набор фасетов те же.
+
 Правила описывают `derive.py`. Любое изменение списка или регулярного выражения требует новой версии и новой даты здесь и в `RULES_VERSION` / `RULES_DATE`. Пока версия та же, повторный прогон обязан дать те же байты.
+
+`derived_at` в каждой строке равен `generated_at` из `index.md` на момент этой пересборки.
+
+## v2
+
+### nsfw
+
+`high`, дополнительно к маркерам v1, если выражение стоит отдельным словом, а не внутри другого: `adult content`, `nsfw-art`, `spicy`, `lewd`, `sensual massage`, `ню`, `обнажён` и словоформы на `обнажен` / `обнажён`, `взрослый контент` с падежами, `18 плюс`. `explicit` и `uncensored` по-прежнему требуют соседний взрослый контекст. Список подавления в `high` не участвует.
+
+`medium` больше не требует, чтобы все тулы были из образного набора.
+
+- Есть образный тул (`generate_image`, `edit_image`, `image_search` или `upscale_image`) и utility равен `persona` или `hybrid`. Прочие тулы не мешают.
+- Либо `category` равна `characters` или `entertainment` и utility равен `persona`. Тулы не важны.
+
+В `signals`: `tool:<type>` сработавших образных тулов, `utility:<значение>`, а для второго пути ещё `category:<slug>`.
+
+`low`: в описании есть и внешность, и сцена, и utility равен `persona`. Отсутствие рабочей функции больше не требуется. Старшая уверенность остаётся в строке, в `signals` пишутся все сработавшие признаки.
+
+Подавление. Слова `sfw`, `family-friendly`, `kids`, `children`, `logo`, `brand`, `packaging`, `poster`, `infographic`, `thumbnail` не являются взрослыми маркерами и сами `nsfw` не ставят. Если utility равен `practical` и маркера `high` нет, `medium` не ставится: практический арт-инструмент без взрослого маркера в фасет не входит. Если у такой записи при этом нет и этих слов, а правило всё же дало ступень ниже `high`, уверенность опускается до `low`, строка не пропадает молча. По текущим ступеням `medium` и `low` у `practical` не возникают, поэтому опускать нечего.
+
+### utility
+
+`C` означает тул из `STRONG_TOOLS` или рабочую роль. Одни `WEAK_TOOLS` контур не подтверждают. `generate_image` и `image_search` не входят ни в один из списков. Тул вне обоих списков, включая `get_user_balance`, контур тоже не подтверждает.
+
+`STRONG_TOOLS`: `calculator`, `context_grep`, `crypto_market_data`, `html_sandbox_render`, `html_sandbox_readme`, `mermaid_diagram`, `generate_video_v2`, `edit_image`, `upscale_image`, `location_fetch`, `weather_fetch`, `currency_conversion`, `unit_conversion`.
+
+`WEAK_TOOLS`: `web_search`, `web_scrape`, `clock`, `questionnaire`.
+
+Таблица v1 сохраняется, но уверенность `high` даёт только STRONG-тул. Рабочая роль без STRONG даёт `medium`.
+
+- Есть артефакт и персона, STRONG и рабочей роли нет, а WEAK есть: `hybrid`, `medium`. В `signals` пишется `tool:weak` и `tool:<type>` каждого WEAK. Это обе стороны сразу, а не практическая запись.
+- Есть артефакт, персоны нет, STRONG и рабочей роли нет, а WEAK есть: `practical`, `medium`. В `signals`: `tool:weak` и те же тулы.
+- Нет ни STRONG, ни артефакта: `persona`, даже если WEAK есть. Уверенность как в v1: `high`, если найдена персона, иначе `medium`.
+
+## v1
+
+rules: v1
+rules_date: 2026-11-27
 
 `derived_at` в каждой строке равен `generated_at` прогона шардов. Это не `rules_date` и не часы машины на момент пересборки фасетов.
 

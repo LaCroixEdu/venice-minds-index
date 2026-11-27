@@ -1,7 +1,7 @@
-{"id":"cassandra-7110","facet":"data_analysis","confidence":"high","signals":["description:spreadsheet"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
-{"id":"fantasy-quant-2124","facet":"data_analysis","confidence":"high","signals":["description:statistics"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
-{"id":"gridiron-hardwood-analytics-1876","facet":"data_analysis","confidence":"high","signals":["description:statistical"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
-{"id":"lottery-analyst-4378","facet":"data_analysis","confidence":"high","signals":["description:Statistical"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
-{"id":"research-analyst-sem-specialist-2231","facet":"data_analysis","confidence":"high","signals":["description:statistical"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
-{"id":"the-contrarium-11162","facet":"data_analysis","confidence":"high","signals":["description:datasets"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
-{"id":"the-hyperbolic-mind-chamber-9631","facet":"data_analysis","confidence":"high","signals":["description:statistics"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"cassandra-7110","facet":"data_analysis","confidence":"high","signals":["description:spreadsheet"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"fantasy-quant-2124","facet":"data_analysis","confidence":"high","signals":["description:statistics"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"gridiron-hardwood-analytics-1876","facet":"data_analysis","confidence":"high","signals":["description:statistical"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"lottery-analyst-4378","facet":"data_analysis","confidence":"high","signals":["description:Statistical"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"research-analyst-sem-specialist-2231","facet":"data_analysis","confidence":"high","signals":["description:statistical"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"the-contrarium-11162","facet":"data_analysis","confidence":"high","signals":["description:datasets"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"the-hyperbolic-mind-chamber-9631","facet":"data_analysis","confidence":"high","signals":["description:statistics"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}

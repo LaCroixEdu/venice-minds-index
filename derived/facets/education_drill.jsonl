@@ -1,12 +1,12 @@
-{"id":"8it-pub-quiz-round-sourced-11532","facet":"education_drill","confidence":"high","signals":["description:quiz"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
-{"id":"a-drill-coach-7066","facet":"education_drill","confidence":"high","signals":["description:quizzes"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
-{"id":"acct2-math-helper-8624","facet":"education_drill","confidence":"high","signals":["description:homework"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
-{"id":"ai-governance-security-study-coach-2001","facet":"education_drill","confidence":"high","signals":["description:exam prep"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
-{"id":"atom-master-2559","facet":"education_drill","confidence":"high","signals":["description:homework"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
-{"id":"desklight-10429","facet":"education_drill","confidence":"high","signals":["description:homework"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
-{"id":"homework-helper-oak-8637","facet":"education_drill","confidence":"high","signals":["description:homework"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
-{"id":"japanese-homework-checker-10725","facet":"education_drill","confidence":"high","signals":["description:homework"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
-{"id":"orchestrator-prime-6706","facet":"education_drill","confidence":"high","signals":["description:homework"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
-{"id":"pmbok-mind-map-3514","facet":"education_drill","confidence":"high","signals":["description:exam prep"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
-{"id":"tandem-5458","facet":"education_drill","confidence":"high","signals":["description:exam prep"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
-{"id":"the-cognitive-examiner-2968","facet":"education_drill","confidence":"high","signals":["description:quiz"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"8it-pub-quiz-round-sourced-11532","facet":"education_drill","confidence":"high","signals":["description:quiz"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"a-drill-coach-7066","facet":"education_drill","confidence":"high","signals":["description:quizzes"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"acct2-math-helper-8624","facet":"education_drill","confidence":"high","signals":["description:homework"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"ai-governance-security-study-coach-2001","facet":"education_drill","confidence":"high","signals":["description:exam prep"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"atom-master-2559","facet":"education_drill","confidence":"high","signals":["description:homework"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"desklight-10429","facet":"education_drill","confidence":"high","signals":["description:homework"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"homework-helper-oak-8637","facet":"education_drill","confidence":"high","signals":["description:homework"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"japanese-homework-checker-10725","facet":"education_drill","confidence":"high","signals":["description:homework"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"orchestrator-prime-6706","facet":"education_drill","confidence":"high","signals":["description:homework"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"pmbok-mind-map-3514","facet":"education_drill","confidence":"high","signals":["description:exam prep"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"tandem-5458","facet":"education_drill","confidence":"high","signals":["description:exam prep"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"the-cognitive-examiner-2968","facet":"education_drill","confidence":"high","signals":["description:quiz"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}

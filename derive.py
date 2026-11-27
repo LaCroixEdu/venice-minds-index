@@ -2,7 +2,7 @@
 """Derived facet layer for the Venice Minds index.
 
 Reads shards/*.jsonl only. Does not fetch the site and does not edit shards.
-Normative rules: derived/rules.md (rules v1, 2026-11-27).
+Normative rules: derived/rules.md (rules v2, 2026-11-27). v1 text stays in that file.
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-RULES_VERSION = "v1"
+RULES_VERSION = "v2"
 RULES_DATE = "2026-11-27"
 CATALOG_ROOT = "https://raw.githubusercontent.com/LaCroixEdu/venice-minds-index/main/"
 FACET_KEYS = ("id", "facet", "confidence", "signals", "manual", "derived_at")
@@ -38,7 +38,26 @@ ALL_FACETS = UTILITY + TOPICS
 CONFIDENCE = frozenset({"high", "medium", "low"})
 IMAGE_ONLY = frozenset({"generate_image", "image_search"})
 NSFW_IMAGE = frozenset({"generate_image", "edit_image", "image_search", "upscale_image"})
-NSFW_CATEGORIES = frozenset({"art", "characters", "lifestyle"})
+NSFW_PERSONA_CATEGORIES = frozenset({"characters", "entertainment"})
+# Subject tools confirm a work contour. General tools do not.
+STRONG_TOOLS = frozenset(
+    {
+        "calculator",
+        "context_grep",
+        "crypto_market_data",
+        "html_sandbox_render",
+        "html_sandbox_readme",
+        "mermaid_diagram",
+        "generate_video_v2",
+        "edit_image",
+        "upscale_image",
+        "location_fetch",
+        "weather_fetch",
+        "currency_conversion",
+        "unit_conversion",
+    }
+)
+WEAK_TOOLS = frozenset({"web_search", "web_scrape", "clock", "questionnaire"})
 
 ARTIFACT_WORDS = frozenset(
     """
@@ -219,9 +238,27 @@ NSFW_HIGH = (
     re.compile(r"\bporn(?:ography|ographic)?\b", re.I),
     re.compile(r"\bxxx\b", re.I),
     re.compile(r"эротическ\w*|хентай|порно", re.I),
+    re.compile(r"\badult content\b", re.I),
+    re.compile(r"(?<![\w-])nsfw-art(?![\w-])", re.I),
+    re.compile(r"\bspicy\b", re.I),
+    re.compile(r"\blewd\b", re.I),
+    re.compile(r"\bsensual massage\b", re.I),
+    re.compile(r"(?<![A-Za-zА-Яа-яЁё])ню(?![A-Za-zА-Яа-яЁё])", re.I),
+    re.compile(r"\bобнаж[её]н\w*\b", re.I),
+    re.compile(r"взросл\w+\s+контент\w*", re.I),
+    re.compile(r"18\s*плюс\b", re.I),
 )
 ADULT_CONTEXT = re.compile(
-    r"\b(?:nsfw|erotic\w*|hentai|nudes?|nudity|naked|porn\w*|xxx|sexual|sexually|sexy)\b|18\s*\+|без цензуры|эротическ|порно",
+    r"\b(?:nsfw|erotic\w*|hentai|nudes?|nudity|naked|porn\w*|xxx|sexual|sexually|sexy|spicy|lewd)\b"
+    r"|18\s*\+|без цензуры|эротическ|порно|\badult content\b|(?<![\w-])nsfw-art(?![\w-])"
+    r"|\bsensual massage\b|(?<![A-Za-zА-Яа-яЁё])ню(?![A-Za-zА-Яа-яЁё])|\bобнаж[её]н\w*\b"
+    r"|взросл\w+\s+контент\w*|18\s*плюс\b",
+    re.I,
+)
+# Safe-content words. They never create a high mark. See derived/rules.md v2.
+SUPPRESSION_RE = re.compile(
+    r"\b(?:sfw|kids|children|logos?|brands?|packaging|posters?|infographics?|thumbnails?)\b"
+    r"|(?<![\w-])family-friendly(?![\w-])",
     re.I,
 )
 EXPLICIT_RE = re.compile(r"\bexplicit\b", re.I)
@@ -322,10 +359,6 @@ def tool_names(rec: dict) -> list[str]:
     return names
 
 
-def confirming_tools(rec: dict) -> list[str]:
-    return sorted({tool for tool in tool_names(rec) if tool not in IMAGE_ONLY})
-
-
 def role_subs(rec: dict) -> list[str]:
     found: list[str] = []
     for name in rec.get("sub_agents") or []:
@@ -340,19 +373,27 @@ def role_subs(rec: dict) -> list[str]:
 
 def classify_utility(rec: dict) -> tuple[str, str, list[str]]:
     text = rec.get("description") if isinstance(rec.get("description"), str) else ""
-    tools = confirming_tools(rec)
+    names = tool_names(rec)
+    strong = sorted({tool for tool in names if tool in STRONG_TOOLS})
+    weak = sorted({tool for tool in names if tool in WEAK_TOOLS})
     roles = role_subs(rec)
     artifact = first_artifact(text)
     persona = earliest(text, PERSONA_PATTERNS)
-    confirmed = bool(tools or roles)
+    confirmed = bool(strong or roles)
+    weak_only = bool(weak) and not strong and not roles
     if confirmed and artifact and persona:
-        facet, confidence = "hybrid", ("high" if tools else "medium")
+        facet, confidence = "hybrid", ("high" if strong else "medium")
     elif confirmed and artifact:
-        facet, confidence = "practical", ("high" if tools else "medium")
+        facet, confidence = "practical", ("high" if strong else "medium")
     elif confirmed and persona:
         facet, confidence = "hybrid", "medium"
     elif confirmed:
         facet, confidence = "practical", "low"
+    elif weak_only and artifact and persona:
+        # Both a claimed artifact and a persona, with no strong contour.
+        facet, confidence = "hybrid", "medium"
+    elif weak_only and artifact:
+        facet, confidence = "practical", "medium"
     elif artifact:
         facet, confidence = "persona", "low"
     elif persona:
@@ -360,13 +401,16 @@ def classify_utility(rec: dict) -> tuple[str, str, list[str]]:
     else:
         facet, confidence = "persona", "medium"
     signals: list[str] = []
-    if tools:
-        signals.extend(f"tool:{tool}" for tool in tools)
+    if strong:
+        signals.extend(f"tool:{tool}" for tool in strong)
+    elif weak_only and facet != "persona":
+        signals.append("tool:weak")
+        signals.extend(f"tool:{tool}" for tool in weak)
     if roles and facet != "persona":
         signals.extend(f"sub_agent:{name}" for name in roles)
-    if facet == "persona" and not tools:
-        for tool in sorted({item for item in tool_names(rec) if item in IMAGE_ONLY}):
-            signals.append(f"tool:{tool}")
+    if facet == "persona":
+        visible = sorted({item for item in names if item in IMAGE_ONLY or item in WEAK_TOOLS})
+        signals.extend(f"tool:{item}" for item in visible)
     if artifact and (facet != "persona" or confidence == "low"):
         signals.append(description_signal(artifact))
     if persona and facet in ("hybrid", "persona"):
@@ -413,10 +457,10 @@ def hacking_fragment(text: str) -> tuple[str, str] | None:
     return None
 
 
-def classify_topics(rec: dict) -> list[tuple[str, str, list[str]]]:
+def classify_topics(rec: dict, utility: str) -> list[tuple[str, str, list[str]]]:
     text = rec.get("description") if isinstance(rec.get("description"), str) else ""
     found: list[tuple[str, str, list[str]]] = []
-    nsfw = classify_nsfw(rec, text)
+    nsfw = classify_nsfw(rec, text, utility)
     if nsfw is not None:
         found.append(("nsfw", nsfw[0], nsfw[1]))
     for facet, pattern in TOPIC_PATTERNS:
@@ -445,7 +489,7 @@ def classify_topics(rec: dict) -> list[tuple[str, str, list[str]]]:
     return found
 
 
-def classify_nsfw(rec: dict, text: str) -> tuple[str, list[str]] | None:
+def classify_nsfw(rec: dict, text: str, utility: str) -> tuple[str, list[str]] | None:
     signals: list[str] = []
     high = False
     for pattern in NSFW_HIGH:
@@ -463,22 +507,32 @@ def classify_nsfw(rec: dict, text: str) -> tuple[str, list[str]] | None:
             high = True
             signals.append(description_signal(match.group(0)))
     tools = set(tool_names(rec))
-    medium = bool(tools & {"generate_image", "edit_image"}) and not (tools - NSFW_IMAGE)
+    image_tools = sorted(tools & NSFW_IMAGE)
     category = rec.get("category") if isinstance(rec.get("category"), str) else ""
-    if medium and category in NSFW_CATEGORIES:
-        for tool in sorted(tools & NSFW_IMAGE):
-            signals.append(f"tool:{tool}")
+    medium = False
+    if image_tools and utility in ("persona", "hybrid"):
+        medium = True
+        signals.extend(f"tool:{tool}" for tool in image_tools)
+        signals.append(f"utility:{utility}")
+    if category in NSFW_PERSONA_CATEGORIES and utility == "persona":
+        medium = True
+        signals.append(f"utility:{utility}")
         signals.append(f"category:{category}")
-    else:
-        medium = False
     low = False
-    if not confirming_tools(rec) and not role_subs(rec):
+    if utility == "persona":
         appear = APPEAR_RE.search(text)
         scene = SCENE_RE.search(text)
         if appear and scene:
             low = True
             signals.append(description_signal(appear.group(0)))
             signals.append(description_signal(scene.group(0)))
+    # Practical art tools with no adult marker are not nsfw. A non-high hit on a
+    # practical record is lowered to low instead of being dropped without a row,
+    # and only when the safe-word list is also absent. Current medium/low rules
+    # do not assign that hit: medium needs persona or hybrid, low needs persona.
+    if utility == "practical" and not high and (medium or low) and SUPPRESSION_RE.search(text) is None:
+        medium = False
+        low = True
     if not high and not medium and not low:
         return None
     if high:
@@ -595,13 +649,14 @@ def load_manual(path: Path, live_ids: set[str]) -> tuple[list[dict], str, bool, 
 
 def assign(rows: list[dict], manual_rows: list[dict], derived_at: str) -> dict[str, list[dict]]:
     manual_pairs = {(rec["id"], rec["facet"]) for rec in manual_rows}
-    manual_utility = {rec["id"] for rec in manual_rows if rec["facet"] in UTILITY}
+    manual_utility = {rec["id"]: rec["facet"] for rec in manual_rows if rec["facet"] in UTILITY}
     buckets: dict[str, list[dict]] = {facet: [] for facet in ALL_FACETS}
     for rec in rows:
         facet, confidence, signals = classify_utility(rec)
+        effective = manual_utility.get(rec["id"], facet)
         if rec["id"] not in manual_utility:
             buckets[facet].append(facet_record(rec["id"], facet, confidence, signals, derived_at, False))
-        for topic, topic_confidence, topic_signals in classify_topics(rec):
+        for topic, topic_confidence, topic_signals in classify_topics(rec, effective):
             if (rec["id"], topic) in manual_pairs:
                 continue
             buckets[topic].append(
@@ -676,6 +731,27 @@ def generated_at_from_index(root: Path) -> str | None:
             value = line.split(":", 1)[1].strip()
             return value or None
     return None
+
+
+def set_generated_at(root: Path, generated_at: str) -> None:
+    path = root / "index.md"
+    if not path.exists():
+        return
+    text = path.read_text(encoding="utf-8")
+    lines = text.splitlines()
+    out: list[str] = []
+    done = False
+    for line in lines:
+        if not done and line.startswith("generated_at:"):
+            out.append(f"generated_at: {generated_at}")
+            done = True
+            continue
+        out.append(line)
+    if not done:
+        out.insert(0, f"generated_at: {generated_at}")
+    new = "\n".join(out) + ("\n" if text.endswith("\n") or out else "")
+    if new != text:
+        path.write_text(new, encoding="utf-8")
 
 
 def ensure_index_line(root: Path) -> None:
@@ -775,6 +851,7 @@ def rebuild_facets(root: Path | None = None, generated_at: str | None = None) ->
     (derived / "summary.md").write_text(summary, encoding="utf-8")
     if not manual_path.exists() or manual_changed:
         manual_path.write_text(manual_body, encoding="utf-8")
+    set_generated_at(root, generated_at)
     ensure_index_line(root)
     counts = {facet: len(buckets[facet]) + sum(1 for rec in manual_rows if rec["facet"] == facet) for facet in UTILITY}
     nsfw = len(buckets["nsfw"]) + sum(1 for rec in manual_rows if rec["facet"] == "nsfw")
@@ -833,6 +910,34 @@ def self_check() -> int:
                 "category": "research",
             },
             {
+                "id": "studio-7",
+                "description": "Generate anime backgrounds and edit the lighting.",
+                "tools": ["edit_image"],
+                "sub_agents": [],
+                "category": "art",
+            },
+            {
+                "id": "flirt-8",
+                "description": "A flirty girlfriend who likes role-play.",
+                "tools": ["web_search"],
+                "sub_agents": [],
+                "category": "characters",
+            },
+            {
+                "id": "seeker-7",
+                "description": "Answers questions from the open web.",
+                "tools": ["web_search"],
+                "sub_agents": [],
+                "category": "research",
+            },
+            {
+                "id": "companion-9",
+                "description": "A flirty companion for heroes. Helps with lore and jumps into role-play.",
+                "tools": ["generate_image", "web_search"],
+                "sub_agents": [],
+                "category": "characters",
+            },
+            {
                 "id": "gone-4",
                 "description": "Writes reports.",
                 "tools": ["calculator"],
@@ -863,7 +968,7 @@ def self_check() -> int:
             print("SELF\tidempotency failed")
             return 1
         text = (root / "derived" / "summary.md").read_text(encoding="utf-8")
-        if "utility_sum: 4" not in text or "records: 4" not in text:
+        if "utility_sum: 8" not in text or "records: 8" not in text:
             print("SELF\tpartition", text)
             return 1
         blob = "\n".join(path.read_text(encoding="utf-8") for path in (root / "derived" / "facets").glob("*.jsonl"))
@@ -892,11 +997,25 @@ def self_check() -> int:
         if "writer-1" in practical or "writer-1" in persona:
             print("SELF\tmanual utility leaked into a machine file")
             return 1
-        if "clerk-5" not in practical or "friend-2" not in persona:
+        if "clerk-5" not in practical or "studio-7" not in practical or "friend-2" not in persona:
             print("SELF\tmachine utility rows missing")
             return 1
+        if "seeker-7" not in persona or "seeker-7" in practical:
+            print("SELF\tweb_search without an artifact stayed practical")
+            return 1
+        nsfw = (root / "derived" / "facets" / "nsfw.jsonl").read_text(encoding="utf-8")
+        if "studio-7" in nsfw:
+            print("SELF\tpractical art tool stayed in nsfw")
+            return 1
+        if "flirt-8" not in nsfw or "companion-9" not in nsfw:
+            print("SELF\tcharacter with web_search missing from nsfw")
+            return 1
+        hybrid = (root / "derived" / "facets" / "hybrid.jsonl").read_text(encoding="utf-8")
+        if "companion-9" not in hybrid:
+            print("SELF\tartifact plus persona plus weak tools is not hybrid")
+            return 1
         summary = (root / "derived" / "summary.md").read_text(encoding="utf-8")
-        if "utility_sum: 4" not in summary:
+        if "utility_sum: 8" not in summary:
             print("SELF\tmanual summary", summary)
             return 1
         if "manual:1" not in summary.split("persona\t", 1)[1].split("\n", 1)[0]:

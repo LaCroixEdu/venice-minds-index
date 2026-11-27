@@ -1,4 +1,4 @@
-generated_at: 2026-11-26T23:25:01Z
+generated_at: 2026-11-27T00:31:23Z
 SCHEMA: v1
 audits: https://raw.githubusercontent.com/LaCroixEdu/venice-minds-index/main/audits/<id>.md
 fetch_failures: 0

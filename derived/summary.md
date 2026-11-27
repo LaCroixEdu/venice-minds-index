@@ -1,16 +1,16 @@
-generated_at: 2026-11-26T23:25:01Z
-rules: v1
+generated_at: 2026-11-27T00:31:23Z
+rules: v2
 rules_date: 2026-11-27
 records: 4060
 utility_sum: 4060
-nsfw_unknown: 3954
+nsfw_unknown: 3436
 nsfw_unknown_note: untagged is not SFW
 rules_file: https://raw.githubusercontent.com/LaCroixEdu/venice-minds-index/main/derived/rules.md
 manual_file: https://raw.githubusercontent.com/LaCroixEdu/venice-minds-index/main/derived/manual.jsonl
-practical	3129	3129/4060	https://raw.githubusercontent.com/LaCroixEdu/venice-minds-index/main/derived/facets/practical.jsonl	manual:0
-persona	597	597/4060	https://raw.githubusercontent.com/LaCroixEdu/venice-minds-index/main/derived/facets/persona.jsonl	manual:0
-hybrid	334	334/4060	https://raw.githubusercontent.com/LaCroixEdu/venice-minds-index/main/derived/facets/hybrid.jsonl	manual:0
-nsfw	106	106/4060	https://raw.githubusercontent.com/LaCroixEdu/venice-minds-index/main/derived/facets/nsfw.jsonl	manual:0
+practical	2951	2951/4060	https://raw.githubusercontent.com/LaCroixEdu/venice-minds-index/main/derived/facets/practical.jsonl	manual:0
+persona	842	842/4060	https://raw.githubusercontent.com/LaCroixEdu/venice-minds-index/main/derived/facets/persona.jsonl	manual:0
+hybrid	267	267/4060	https://raw.githubusercontent.com/LaCroixEdu/venice-minds-index/main/derived/facets/hybrid.jsonl	manual:0
+nsfw	624	624/4060	https://raw.githubusercontent.com/LaCroixEdu/venice-minds-index/main/derived/facets/nsfw.jsonl	manual:0
 osint	26	26/4060	https://raw.githubusercontent.com/LaCroixEdu/venice-minds-index/main/derived/facets/osint.jsonl	manual:0
 hacking	44	44/4060	https://raw.githubusercontent.com/LaCroixEdu/venice-minds-index/main/derived/facets/hacking.jsonl	manual:0
 devops	4	4/4060	https://raw.githubusercontent.com/LaCroixEdu/venice-minds-index/main/derived/facets/devops.jsonl	manual:0

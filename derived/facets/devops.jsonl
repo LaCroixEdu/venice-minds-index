@@ -1,0 +1,4 @@
+{"id":"omni-osint-sandbox-7288","facet":"devops","confidence":"high","signals":["description:Docker"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"root-cause-9516","facet":"devops","confidence":"high","signals":["description:DevOps"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"rootfix-12426","facet":"devops","confidence":"high","signals":["description:CI/CD"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"torch-world-10032","facet":"devops","confidence":"high","signals":["description:DevOps"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}

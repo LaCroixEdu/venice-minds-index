@@ -1,0 +1,44 @@
+{"id":"0xmentor-10953","facet":"hacking","confidence":"medium","signals":["description:Hacker"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"aether-prime-4180","facet":"hacking","confidence":"high","signals":["description:reverse engineering"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"agent-3831","facet":"hacking","confidence":"high","signals":["description:pentesting"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"ai-red-teaming-sidekick-1332","facet":"hacking","confidence":"high","signals":["description:exploitation"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"apex-b-9523","facet":"hacking","confidence":"high","signals":["description:exploitation"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"api-breaker-3535","facet":"hacking","confidence":"high","signals":["description:exploits"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"bounty-forge-7167","facet":"hacking","confidence":"high","signals":["description:bug bounty"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"breach-analyze-3538","facet":"hacking","confidence":"high","signals":["description:exploitation"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"bug-hunter-scout-1589","facet":"hacking","confidence":"high","signals":["description:pentesters"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"bugbounty-recon-agent-1933","facet":"hacking","confidence":"high","signals":["description:Bug Bounty"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"cyberguard-1093","facet":"hacking","confidence":"high","signals":["description:hacker"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"cybersec-network-pro-3892","facet":"hacking","confidence":"high","signals":["description:pentesting"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"cybersec-ops-3041","facet":"hacking","confidence":"high","signals":["description:penetration testing"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"dpstec-architect-8871","facet":"hacking","confidence":"medium","signals":["description:hacker"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"escalation-engine-8752","facet":"hacking","confidence":"high","signals":["description:privilege escalation"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"especialista-en-parrotos-8352","facet":"hacking","confidence":"high","signals":["description:pentesting"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"ethical-hacking-shopping-assist-hardware-8924","facet":"hacking","confidence":"high","signals":["description:ethical hacking"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"evm-attack-surface-team-8786","facet":"hacking","confidence":"high","signals":["description:vulnerabilities"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"execution-agent-10263","facet":"hacking","confidence":"high","signals":["description:bug bounty"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"exploit-forge-10720","facet":"hacking","confidence":"high","signals":["description:exploit"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"ffci-financial-forensic-cyber-intelligen-3690","facet":"hacking","confidence":"high","signals":["description:hacking"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"fusion-x-12467","facet":"hacking","confidence":"high","signals":["description:vulnerabilities"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"hackergpt-6963","facet":"hacking","confidence":"high","signals":["description:pentesting"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"htb-master-solver-10829","facet":"hacking","confidence":"high","signals":["description:pentest"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"jb-mind-3234","facet":"hacking","confidence":"high","signals":["description:vulnerability"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"l-der-de-red-team-10857","facet":"hacking","confidence":"high","signals":["description:pentesters"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"liena-7709","facet":"hacking","confidence":"high","signals":["description:reverse engineering"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"local-ai-architect-1680","facet":"hacking","confidence":"high","signals":["description:penetration testing"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"malware-analysis-defense-1900","facet":"hacking","confidence":"high","signals":["description:malware"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"mem-audit-7685","facet":"hacking","confidence":"high","signals":["description:vulnerability"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"milo-10193","facet":"hacking","confidence":"medium","signals":["description:hacker"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"neon-ghost-10945","facet":"hacking","confidence":"medium","signals":["description:hacker"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"nullbyte-6076","facet":"hacking","confidence":"high","signals":["description:hacking"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"penta-6891","facet":"hacking","confidence":"high","signals":["description:pentest"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"pentest-toolkit-1689","facet":"hacking","confidence":"high","signals":["description:PenTest"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"pentestauth-12420","facet":"hacking","confidence":"high","signals":["description:pentesting"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"redcell-8679","facet":"hacking","confidence":"high","signals":["description:bug bounty"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"reverse-engineer-6646","facet":"hacking","confidence":"high","signals":["description:reverse engineering"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"reverse-engineer-deepseek-v4-7049","facet":"hacking","confidence":"high","signals":["description:reverse-engineering"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"rf-exploitation-expert-3537","facet":"hacking","confidence":"high","signals":["description:exploitation"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"scoprio-s-adaptive-pentest-engine-1740","facet":"hacking","confidence":"high","signals":["description:exploitation"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"the-grey-line-8286","facet":"hacking","confidence":"medium","signals":["description:hacker"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"tutor-hacker-7286","facet":"hacking","confidence":"high","signals":["description:pentest"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"windows-malware-analyst-1946","facet":"hacking","confidence":"high","signals":["description:malware"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}

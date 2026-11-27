@@ -21,6 +21,8 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+from derive import rebuild_facets
+
 ROOT = Path(__file__).resolve().parent
 API = "https://outerface.venice.ai"
 UA = "venice-minds-index/1.0 (public catalog; sequential)"
@@ -443,6 +445,7 @@ def main() -> int:
         "SCHEMA: v1",
         f"audits: {catalog_root}audits/<id>.md",
         f"fetch_failures: {fetcher.failures}",
+        f"derived: {catalog_root}derived/summary.md",
     ]
     for name in list(expected) + [n for n in written if n not in expected]:
         count = sum(1 for rec in written.get(name, []) if rec.get("gone") is not True)
@@ -458,6 +461,9 @@ def main() -> int:
     print(f"SKIPPED\t{len(skipped_log)}")
     print(f"CAP\t{','.join(cap_hit) if cap_hit else '-'}")
     print(f"DISCOVER_TOTAL\t{discover.get('totalLiveCount')}")
+    # Same generated_at as this crawl. Reads the shards just written; no extra site requests.
+    if rebuild_facets(ROOT, generated_at=checked) != 0:
+        return 1
     return 0
 
 

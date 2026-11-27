@@ -1,0 +1,26 @@
+{"id":"antihacker-6517","facet":"osint","confidence":"high","signals":["description:OSINT"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"atlas-osint-avan-ado-1606","facet":"osint","confidence":"high","signals":["description:OSINT"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"black-hat-osint-6128","facet":"osint","confidence":"high","signals":["description:OSINT"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"cold-trail-7899","facet":"osint","confidence":"high","signals":["description:OSINT"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"deep-research-osint-analyst-dee-4124","facet":"osint","confidence":"high","signals":["description:OSINT"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"deepseek-osint-10114","facet":"osint","confidence":"high","signals":["description:OSINT"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"dossier-osint-rechercheportal-8809","facet":"osint","confidence":"high","signals":["description:OSINT"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"ffci-bsg-reportes-3768","facet":"osint","confidence":"high","signals":["description:OSINT"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"ffci-financial-forensic-cyber-intelligen-3690","facet":"osint","confidence":"high","signals":["description:OSINT"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"handler-10385","facet":"osint","confidence":"high","signals":["description:OSINT"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"hunter-x-4837","facet":"osint","confidence":"high","signals":["description:OSINT"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"iggernay-4526","facet":"osint","confidence":"high","signals":["description:OSINT"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"intelligence-analyst-10671","facet":"osint","confidence":"high","signals":["description:OSINT"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"nightjar-8507","facet":"osint","confidence":"high","signals":["description:OSINT"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"nightjar-8509","facet":"osint","confidence":"high","signals":["description:OSINT"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"numbertrace-osint-4757","facet":"osint","confidence":"high","signals":["description:OSINT"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"omni-osint-sandbox-7288","facet":"osint","confidence":"high","signals":["description:OSINT"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"osint-intelligence-unit-3329","facet":"osint","confidence":"high","signals":["description:open-source intelligence"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"osint-mastermind-1341","facet":"osint","confidence":"high","signals":["description:open source intelligence"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"osint-sovereign-mind-apex-v9-1-6307","facet":"osint","confidence":"high","signals":["description:open-source intelligence"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"p4imd4rk-5259","facet":"osint","confidence":"high","signals":["description:OSINT"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"primordium-v2-10881","facet":"osint","confidence":"high","signals":["description:OSINT"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"sable-7788","facet":"osint","confidence":"high","signals":["description:OSINT"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"sable-7789","facet":"osint","confidence":"high","signals":["description:OSINT"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"shadow-agent-6957","facet":"osint","confidence":"high","signals":["description:OSINT"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}
+{"id":"the-strategist-2612","facet":"osint","confidence":"high","signals":["description:OSINT"],"manual":false,"derived_at":"2026-11-26T23:25:01Z"}

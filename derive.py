@@ -7,15 +7,21 @@ Normative rules: derived/rules.md (rules v2, 2026-11-27). v1 text stays in that 
 
 from __future__ import annotations
 
+import fcntl
+import hashlib
 import json
+import os
 import re
 import sys
 import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 RULES_VERSION = "v2"
 RULES_DATE = "2026-11-27"
+# sha256 of rules.md from "## v2\n" up to, but not including, "\n## v1\n".
+RULES_V2_SHA256 = "e7beec36b5d84441dbc02ba5d1f2ce9aa2693fb789333b03e577d59186a0e4e8"
 CATALOG_ROOT = "https://raw.githubusercontent.com/LaCroixEdu/venice-minds-index/main/"
 FACET_KEYS = ("id", "facet", "confidence", "signals", "manual", "derived_at")
 UTILITY = ("practical", "persona", "hybrid")
@@ -209,11 +215,13 @@ OTHER_ARTIFACT = (
     "檢查",
 )
 
+# Окно персоны — 48 символов.
+PERSONA_WINDOW = 48
 PERSONA_PATTERNS = (
     re.compile(r"\b\d{1,2}[- ]years?[- ]old\b", re.I),
     re.compile(r"\b(?:wife|husband|girlfriend|boyfriend|waifu|mommy|daddy|princess)\b", re.I),
     re.compile(
-        r"\b(?:friend|girl|boy|woman|man|mom|mother|dad|father|android|vampire|elf|witch|wizard|demon|angel|kitsune|catgirl|maid|amma)\b[^.?]{0,48}\b(?:who|with)\b",
+        rf"\b(?:friend|girl|boy|woman|man|mom|mother|dad|father|android|vampire|elf|witch|wizard|demon|angel|kitsune|catgirl|maid|amma)\b[^.?]{{0,{PERSONA_WINDOW}}}\b(?:who|with)\b",
         re.I,
     ),
     re.compile(
@@ -379,20 +387,19 @@ def classify_utility(rec: dict) -> tuple[str, str, list[str]]:
     roles = role_subs(rec)
     artifact = first_artifact(text)
     persona = earliest(text, PERSONA_PATTERNS)
-    confirmed = bool(strong or roles)
-    weak_only = bool(weak) and not strong and not roles
+    # Roles stay in signals. They do not confirm the work contour.
+    confirmed = bool(strong)
+    weak_only = bool(weak) and not strong
     if confirmed and artifact and persona:
-        facet, confidence = "hybrid", ("high" if strong else "medium")
+        facet, confidence = "hybrid", "high"
     elif confirmed and artifact:
-        facet, confidence = "practical", ("high" if strong else "medium")
+        facet, confidence = "practical", "high"
     elif confirmed and persona:
         facet, confidence = "hybrid", "medium"
     elif confirmed:
         facet, confidence = "practical", "low"
-    elif weak_only and artifact and persona:
-        # Both a claimed artifact and a persona, with no strong contour.
-        facet, confidence = "hybrid", "medium"
     elif weak_only and artifact:
+        # A plus only WEAK tools is practical even when a persona also matches.
         facet, confidence = "practical", "medium"
     elif artifact:
         facet, confidence = "persona", "low"
@@ -406,11 +413,11 @@ def classify_utility(rec: dict) -> tuple[str, str, list[str]]:
     elif weak_only and facet != "persona":
         signals.append("tool:weak")
         signals.extend(f"tool:{tool}" for tool in weak)
-    if roles and facet != "persona":
-        signals.extend(f"sub_agent:{name}" for name in roles)
     if facet == "persona":
         visible = sorted({item for item in names if item in IMAGE_ONLY or item in WEAK_TOOLS})
         signals.extend(f"tool:{item}" for item in visible)
+    if roles:
+        signals.extend(f"sub_agent:{name}" for name in roles)
     if artifact and (facet != "persona" or confidence == "low"):
         signals.append(description_signal(artifact))
     if persona and facet in ("hybrid", "persona"):
@@ -506,33 +513,26 @@ def classify_nsfw(rec: dict, text: str, utility: str) -> tuple[str, list[str]] |
                 continue
             high = True
             signals.append(description_signal(match.group(0)))
-    tools = set(tool_names(rec))
-    image_tools = sorted(tools & NSFW_IMAGE)
-    category = rec.get("category") if isinstance(rec.get("category"), str) else ""
     medium = False
-    if image_tools and utility in ("persona", "hybrid"):
-        medium = True
-        signals.extend(f"tool:{tool}" for tool in image_tools)
-        signals.append(f"utility:{utility}")
-    if category in NSFW_PERSONA_CATEGORIES and utility == "persona":
-        medium = True
-        signals.append(f"utility:{utility}")
-        signals.append(f"category:{category}")
-    low = False
-    if utility == "persona":
-        appear = APPEAR_RE.search(text)
-        scene = SCENE_RE.search(text)
-        if appear and scene:
-            low = True
-            signals.append(description_signal(appear.group(0)))
-            signals.append(description_signal(scene.group(0)))
-    # Practical art tools with no adult marker are not nsfw. A non-high hit on a
-    # practical record is lowered to low instead of being dropped without a row,
-    # and only when the safe-word list is also absent. Current medium/low rules
-    # do not assign that hit: medium needs persona or hybrid, low needs persona.
-    if utility == "practical" and not high and (medium or low) and SUPPRESSION_RE.search(text) is None:
-        medium = False
-        low = True
+    # Practical has no medium step. Do not record medium signals and then clear them.
+    if utility != "practical":
+        tools = set(tool_names(rec))
+        image_tools = sorted(tools & NSFW_IMAGE)
+        category = rec.get("category") if isinstance(rec.get("category"), str) else ""
+        if image_tools and utility in ("persona", "hybrid"):
+            medium = True
+            signals.extend(f"tool:{tool}" for tool in image_tools)
+            signals.append(f"utility:{utility}")
+        if category in NSFW_PERSONA_CATEGORIES and utility == "persona":
+            medium = True
+            signals.append(f"utility:{utility}")
+            signals.append(f"category:{category}")
+    appear = APPEAR_RE.search(text)
+    scene = SCENE_RE.search(text)
+    low = bool(appear and scene and SUPPRESSION_RE.search(text) is None)
+    if low and appear is not None and scene is not None:
+        signals.append(description_signal(appear.group(0)))
+        signals.append(description_signal(scene.group(0)))
     if not high and not medium and not low:
         return None
     if high:
@@ -564,6 +564,61 @@ def dump_facet(rec: dict) -> str:
     return json.dumps(ordered, ensure_ascii=False, separators=(",", ":"))
 
 
+BASIS_KEYS = frozenset(
+    {
+        "id",
+        "slug",
+        "name",
+        "creator",
+        "category",
+        "access",
+        "description",
+        "reasoning",
+        "released",
+        "updated",
+        "tools",
+        "sub_agents",
+        "privacy",
+        "burn_counter",
+        "url",
+        "description_hash",
+        "first_seen",
+        "last_checked",
+        "audit_status",
+        "audit_ref",
+        "gone",
+    }
+)
+
+
+def validate_basis(rec: object, where: str) -> str | None:
+    """Classification inputs must be the types the rules read. Unknown keys fail closed."""
+    if not isinstance(rec, dict):
+        return f"{where} not an object"
+    unknown = sorted(key for key in rec if key not in BASIS_KEYS)
+    if unknown:
+        return f"{where} unknown key {unknown[0]}"
+    if "id" not in rec or not isinstance(rec.get("id"), str) or not rec["id"]:
+        return f"{where} missing id"
+    description = rec.get("description")
+    if "description" not in rec or not isinstance(description, str) or not description.strip():
+        return f"{where} empty description"
+    tools = rec.get("tools")
+    if "tools" not in rec or not isinstance(tools, list) or not all(isinstance(item, str) for item in tools):
+        return f"{where} tools"
+    subs = rec.get("sub_agents")
+    if "sub_agents" not in rec or not isinstance(subs, list) or not all(isinstance(item, str) for item in subs):
+        return f"{where} sub_agents"
+    if "category" not in rec:
+        return f"{where} category"
+    category = rec.get("category")
+    if category is not None and not isinstance(category, str):
+        return f"{where} category"
+    if "gone" in rec and not isinstance(rec.get("gone"), bool):
+        return f"{where} gone"
+    return None
+
+
 def load_live(shard_dir: Path) -> tuple[list[dict], str | None]:
     rows: list[dict] = []
     seen: set[str] = set()
@@ -574,12 +629,14 @@ def load_live(shard_dir: Path) -> tuple[list[dict], str | None]:
         for line_no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
             if not line.strip():
                 continue
+            where = f"{path.name}:{line_no}"
             try:
                 rec = json.loads(line)
             except json.JSONDecodeError:
-                return [], f"{path.name}:{line_no} invalid json"
-            if not isinstance(rec, dict) or not isinstance(rec.get("id"), str) or not rec["id"]:
-                return [], f"{path.name}:{line_no} missing id"
+                return [], f"{where} invalid json"
+            problem = validate_basis(rec, where)
+            if problem:
+                return [], problem
             if rec.get("gone") is True:
                 continue
             if rec["id"] in seen:
@@ -698,12 +755,27 @@ def validate(live_ids: set[str], buckets: dict[str, list[dict]], manual_rows: li
     return None
 
 
+def _facet_body(rec: dict) -> tuple:
+    return (rec["id"], rec["facet"], rec["confidence"], tuple(rec["signals"]), rec["manual"])
+
+
+def basis_error(rows: list[dict], buckets: dict[str, list[dict]], manual_rows: list[dict], derived_at: str) -> str | None:
+    """A second assign() must match. derived_at is ignored so a stamp is not a classification change."""
+    fresh = assign(rows, manual_rows, derived_at)
+    for facet in ALL_FACETS:
+        left = [_facet_body(item) for item in buckets.get(facet, [])]
+        right = [_facet_body(item) for item in fresh.get(facet, [])]
+        if left != right:
+            return f"basis mismatch {facet}"
+    return None
+
+
 def summary_text(generated_at: str, records: int, buckets: dict[str, list[dict]], manual_rows: list[dict]) -> str:
-    manual_counts = {facet: 0 for facet in ALL_FACETS}
+    manual_by: dict[str, list[dict]] = {facet: [] for facet in ALL_FACETS}
     for rec in manual_rows:
-        manual_counts[rec["facet"]] += 1
-    nsfw = len(buckets["nsfw"]) + manual_counts["nsfw"]
-    utility_sum = sum(len(buckets[facet]) + manual_counts[facet] for facet in UTILITY)
+        manual_by[rec["facet"]].append(rec)
+    nsfw = len(buckets["nsfw"]) + len(manual_by["nsfw"])
+    utility_sum = sum(len(buckets[facet]) + len(manual_by[facet]) for facet in UTILITY)
     lines = [
         f"generated_at: {generated_at}",
         f"rules: {RULES_VERSION}",
@@ -716,9 +788,15 @@ def summary_text(generated_at: str, records: int, buckets: dict[str, list[dict]]
         f"manual_file: {CATALOG_ROOT}derived/manual.jsonl",
     ]
     for facet in ALL_FACETS:
-        count = len(buckets[facet]) + manual_counts[facet]
+        items = buckets[facet] + manual_by[facet]
+        count = len(items)
+        high = sum(1 for rec in items if rec["confidence"] == "high")
+        medium = sum(1 for rec in items if rec["confidence"] == "medium")
+        low = sum(1 for rec in items if rec["confidence"] == "low")
         url = "-" if count == 0 else f"{CATALOG_ROOT}derived/facets/{facet}.jsonl"
-        lines.append(f"{facet}\t{count}\t{count}/{records}\t{url}\tmanual:{manual_counts[facet]}")
+        lines.append(
+            f"{facet}\t{count}\t{count}/{records}\t{url}\thigh:{high}\tmedium:{medium}\tlow:{low}\tmanual:{len(manual_by[facet])}"
+        )
     return "\n".join(lines) + "\n"
 
 
@@ -733,25 +811,99 @@ def generated_at_from_index(root: Path) -> str | None:
     return None
 
 
-def set_generated_at(root: Path, generated_at: str) -> None:
-    path = root / "index.md"
-    if not path.exists():
-        return
-    text = path.read_text(encoding="utf-8")
-    lines = text.splitlines()
-    out: list[str] = []
-    done = False
-    for line in lines:
-        if not done and line.startswith("generated_at:"):
-            out.append(f"generated_at: {generated_at}")
-            done = True
-            continue
-        out.append(line)
-    if not done:
-        out.insert(0, f"generated_at: {generated_at}")
-    new = "\n".join(out) + ("\n" if text.endswith("\n") or out else "")
-    if new != text:
-        path.write_text(new, encoding="utf-8")
+def commit_publish(
+    root: Path,
+    files: dict[Path, str | bytes],
+    delete_paths: list[Path] | None = None,
+    crash_before_replace: bool = False,
+) -> None:
+    """Write each dest as name.publishing, re-read it, then os.replace.
+
+    Temps are removed if anything fails before the replace loop. root is the
+    catalog that owns the files; the stage directory must already sit on the
+    same filesystem, because os.replace does not cross devices.
+    """
+    del root
+    temps: list[Path] = []
+    try:
+        prepared: list[tuple[Path, Path]] = []
+        for dest, data in files.items():
+            payload = data.encode("utf-8") if isinstance(data, str) else data
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            temporary = dest.with_name(dest.name + ".publishing")
+            temporary.write_bytes(payload)
+            temps.append(temporary)
+            if temporary.read_bytes() != payload:
+                raise OSError(f"re-read mismatch {dest.name}")
+            prepared.append((temporary, dest))
+        if crash_before_replace:
+            raise RuntimeError("crash before replace")
+        for temporary, dest in prepared:
+            os.replace(temporary, dest)
+            temps.remove(temporary)
+        for path in delete_paths or []:
+            if path.is_file() and path not in files:
+                path.unlink()
+    except Exception:
+        for temporary in temps:
+            temporary.unlink(missing_ok=True)
+        raise
+
+
+def atomic_write(path: Path, data: str | bytes) -> None:
+    commit_publish(path.parent, {path: data})
+
+
+_HELD_LOCKS: set[str] = set()
+
+
+class CatalogLock:
+    """Non-blocking exclusive lock. A second acquire in this process fails too.
+
+    POSIX flock on a second open file description in the same process would
+    succeed on Linux, so the in-process set closes that gap. Another process
+    still blocks on flock and gets the same error.
+    """
+
+    def __init__(self, root: Path) -> None:
+        self.path = root / "state" / "run.lock"
+        self._fd: int | None = None
+        self._key: str | None = None
+
+    def acquire(self) -> None:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        key = str(self.path.resolve())
+        if key in _HELD_LOCKS:
+            raise RuntimeError("WARNING state/run.lock is held")
+        fd = os.open(self.path, os.O_CREAT | os.O_RDWR, 0o644)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            os.close(fd)
+            raise RuntimeError("WARNING state/run.lock is held") from None
+        self._fd = fd
+        self._key = key
+        _HELD_LOCKS.add(key)
+
+    def release(self) -> None:
+        if self._fd is None:
+            return
+        fcntl.flock(self._fd, fcntl.LOCK_UN)
+        os.close(self._fd)
+        self._fd = None
+        if self._key is not None:
+            _HELD_LOCKS.discard(self._key)
+            self._key = None
+
+
+@contextmanager
+def catalog_lock(root: Path):
+    lock = CatalogLock(root)
+    lock.acquire()
+    try:
+        yield
+    finally:
+        lock.release()
 
 
 def ensure_index_line(root: Path) -> None:
@@ -784,7 +936,7 @@ def ensure_index_line(root: Path) -> None:
         out = placed if inserted else out + [line]
     new = "\n".join(out) + "\n"
     if new != text:
-        path.write_text(new, encoding="utf-8")
+        atomic_write(path, new)
 
 
 def log_error(root: Path, message: str) -> None:
@@ -793,17 +945,70 @@ def log_error(root: Path, message: str) -> None:
         handle.write(message.rstrip("\n") + "\n")
 
 
+def v2_section(text: str) -> str | None:
+    start = text.find("## v2\n")
+    end = text.find("\n## v1\n")
+    if start < 0 or end < 0 or end <= start:
+        return None
+    return text[start:end]
+
+
+def _marked_block(section: str, header: str) -> list[str] | None:
+    lines = section.splitlines()
+    try:
+        index = lines.index(header)
+    except ValueError:
+        return None
+    body: list[str] = []
+    for line in lines[index + 1 :]:
+        if line == "" or (" " not in line and line.endswith(":")):
+            break
+        body.append(line)
+    return body
+
+
 def rules_error(root: Path) -> str | None:
     path = root / "derived" / "rules.md"
     if not path.exists():
         return "derived/rules.md missing"
     text = path.read_text(encoding="utf-8")
-    if f"rules: {RULES_VERSION}" not in text or f"rules_date: {RULES_DATE}" not in text:
-        return "derived/rules.md version does not match derive.py"
+    head = text.splitlines()[:5]
+    if f"rules: {RULES_VERSION}" not in head or f"rules_date: {RULES_DATE}" not in head:
+        return "derived/rules.md header does not match"
+    section = v2_section(text)
+    if section is None:
+        return "derived/rules.md v2 section missing"
+    digest = hashlib.sha256(section.encode("utf-8")).hexdigest()
+    if digest != RULES_V2_SHA256:
+        return "derived/rules.md v2 hash mismatch"
+    art_lines = _marked_block(section, "ARTIFACT_WORDS:")
+    role_lines = _marked_block(section, "ROLE_WORDS:")
+    other_lines = _marked_block(section, "OTHER_ARTIFACT:")
+    cjk_lines = _marked_block(section, "CJK_ROLES:")
+    if art_lines is None or role_lines is None or other_lines is None or cjk_lines is None:
+        return "derived/rules.md v2 lists missing"
+    artifacts: set[str] = set()
+    for line in art_lines:
+        artifacts.update(line.split())
+    roles: set[str] = set()
+    for line in role_lines:
+        roles.update(line.split())
+    if artifacts != ARTIFACT_WORDS:
+        return "derived/rules.md ARTIFACT_WORDS mismatch"
+    if roles != ROLE_WORDS:
+        return "derived/rules.md ROLE_WORDS mismatch"
+    if other_lines != list(OTHER_ARTIFACT):
+        return "derived/rules.md OTHER_ARTIFACT mismatch"
+    if cjk_lines != list(CJK_ROLES):
+        return "derived/rules.md CJK_ROLES mismatch"
     return None
 
 
-def rebuild_facets(root: Path | None = None, generated_at: str | None = None) -> int:
+def rebuild_facets(
+    root: Path | None = None,
+    generated_at: str | None = None,
+    crash_before_replace: bool = False,
+) -> int:
     root = ROOT if root is None else root
     if generated_at is None:
         generated_at = generated_at_from_index(root)
@@ -831,27 +1036,33 @@ def rebuild_facets(root: Path | None = None, generated_at: str | None = None) ->
     if problem:
         log_error(root, f"derived\t-\t{problem}")
         return 1
+    problem = basis_error(rows, buckets, manual_rows, generated_at)
+    if problem:
+        log_error(root, f"derived\t-\t{problem}")
+        return 1
     facet_dir = derived / "facets"
-    facet_dir.mkdir(parents=True, exist_ok=True)
+    files: dict[Path, str] = {}
     wanted: set[str] = set()
     for facet in ALL_FACETS:
         items = buckets[facet]
         if not items:
             continue
-        text = "".join(dump_facet(rec) + "\n" for rec in items)
-        target = facet_dir / f"{facet}.jsonl"
-        temporary = facet_dir / f".{facet}.jsonl.tmp"
-        temporary.write_text(text, encoding="utf-8")
-        temporary.replace(target)
-        wanted.add(target.name)
-    for old in facet_dir.glob("*.jsonl"):
-        if old.name not in wanted:
-            old.unlink()
-    summary = summary_text(generated_at, len(rows), buckets, manual_rows)
-    (derived / "summary.md").write_text(summary, encoding="utf-8")
+        files[facet_dir / f"{facet}.jsonl"] = "".join(dump_facet(rec) + "\n" for rec in items)
+        wanted.add(f"{facet}.jsonl")
+    files[derived / "summary.md"] = summary_text(generated_at, len(rows), buckets, manual_rows)
     if not manual_path.exists() or manual_changed:
-        manual_path.write_text(manual_body, encoding="utf-8")
-    set_generated_at(root, generated_at)
+        files[manual_path] = manual_body
+    delete_paths: list[Path] = []
+    if facet_dir.is_dir():
+        for old in facet_dir.glob("*.jsonl"):
+            if old.name not in wanted:
+                delete_paths.append(old)
+    try:
+        commit_publish(root, files, delete_paths, crash_before_replace=crash_before_replace)
+    except Exception as exc:
+        log_error(root, f"derived\t-\t{exc}")
+        return 1
+    # Does not raise generated_at. A preserved: line already in index.md stays.
     ensure_index_line(root)
     counts = {facet: len(buckets[facet]) + sum(1 for rec in manual_rows if rec["facet"] == facet) for facet in UTILITY}
     nsfw = len(buckets["nsfw"]) + sum(1 for rec in manual_rows if rec["facet"] == "nsfw")
@@ -868,16 +1079,28 @@ def _write_jsonl(path: Path, rows: list[dict]) -> None:
     path.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8")
 
 
+def _facet_row(text: str, mind_id: str) -> dict | None:
+    prefix = '{"id":"' + mind_id + '"'
+    for line in text.splitlines():
+        if line.startswith(prefix):
+            return json.loads(line)
+    return None
+
+
 def self_check() -> int:
+    rules_text = (ROOT / "derived" / "rules.md").read_text(encoding="utf-8")
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         (root / "derived").mkdir()
-        (root / "derived" / "rules.md").write_text(
-            f"rules: {RULES_VERSION}\nrules_date: {RULES_DATE}\n",
-            encoding="utf-8",
-        )
+        (root / "derived" / "rules.md").write_text(rules_text, encoding="utf-8")
         (root / "index.md").write_text(
-            "generated_at: 2026-11-26T23:25:01Z\nSCHEMA: v1\naudits: https://example.invalid/audits/<id>.md\nfetch_failures: 0\nart\t0\thttps://venice.ai/minds/category/art\thttps://example.invalid/art.jsonl\n",
+            "generated_at: 2026-11-26T23:25:01Z\n"
+            "SCHEMA: v1\n"
+            "audits: https://example.invalid/audits/<id>.md\n"
+            "fetch_failures: 0\n"
+            "derived: https://raw.githubusercontent.com/LaCroixEdu/venice-minds-index/main/derived/summary.md\n"
+            "preserved: art\n"
+            "art\t0\thttps://venice.ai/minds/category/art\thttps://example.invalid/art.jsonl\n",
             encoding="utf-8",
         )
         live = [
@@ -892,7 +1115,7 @@ def self_check() -> int:
                 "id": "friend-2",
                 "description": "A flirty girlfriend who likes role-play.",
                 "tools": [],
-                "sub_agents": [],
+                "sub_agents": ["Editor"],
                 "category": "characters",
             },
             {
@@ -938,6 +1161,13 @@ def self_check() -> int:
                 "category": "characters",
             },
             {
+                "id": "hybrid-6",
+                "description": "Writes with a flirty persona.",
+                "tools": ["calculator"],
+                "sub_agents": ["Code Reviewer"],
+                "category": "coding",
+            },
+            {
                 "id": "gone-4",
                 "description": "Writes reports.",
                 "tools": ["calculator"],
@@ -968,9 +1198,48 @@ def self_check() -> int:
             print("SELF\tidempotency failed")
             return 1
         text = (root / "derived" / "summary.md").read_text(encoding="utf-8")
-        if "utility_sum: 8" not in text or "records: 8" not in text:
+        if "utility_sum: 9" not in text or "records: 9" not in text:
             print("SELF\tpartition", text)
             return 1
+        if "\thigh:" not in text or "\tmedium:" not in text or "\tlow:" not in text:
+            print("SELF\tconfidence columns", text)
+            return 1
+        practical0 = (root / "derived" / "facets" / "practical.jsonl").read_text(encoding="utf-8")
+        persona0 = (root / "derived" / "facets" / "persona.jsonl").read_text(encoding="utf-8")
+        hybrid0 = (root / "derived" / "facets" / "hybrid.jsonl").read_text(encoding="utf-8")
+        nsfw0 = (root / "derived" / "facets" / "nsfw.jsonl").read_text(encoding="utf-8")
+        writer = _facet_row(practical0, "writer-1")
+        if writer is None or writer["confidence"] != "medium" or "writer-1" in hybrid0:
+            print("SELF\twriter-1", writer)
+            return 1
+        for needle in ("tool:weak", "tool:web_search", "sub_agent:Code Reviewer", "description:Writes"):
+            if needle not in writer["signals"]:
+                print("SELF\twriter-1 signals", writer)
+                return 1
+        friend = _facet_row(persona0, "friend-2")
+        if friend is None or "sub_agent:Editor" not in friend["signals"] or "friend-2" in hybrid0:
+            print("SELF\tfriend-2", friend)
+            return 1
+        companion = _facet_row(practical0, "companion-9")
+        if companion is None or companion["confidence"] != "medium" or "companion-9" in hybrid0:
+            print("SELF\tcompanion utility", companion)
+            return 1
+        for needle in ("tool:weak", "tool:web_search", "description:Helps"):
+            if needle not in companion["signals"]:
+                print("SELF\tcompanion signals", companion)
+                return 1
+        companion_nsfw = _facet_row(nsfw0, "companion-9")
+        if companion_nsfw is None or companion_nsfw["confidence"] != "low":
+            print("SELF\tcompanion nsfw", companion_nsfw)
+            return 1
+        hybrid_row = _facet_row(hybrid0, "hybrid-6")
+        if hybrid_row is None or hybrid_row["confidence"] != "high" or "hybrid-6" in nsfw0:
+            print("SELF\thybrid-6", hybrid_row)
+            return 1
+        for needle in ("tool:calculator", "sub_agent:Code Reviewer", "description:Writes", "description:flirty"):
+            if needle not in hybrid_row["signals"]:
+                print("SELF\thybrid-6 signals", hybrid_row)
+                return 1
         blob = "\n".join(path.read_text(encoding="utf-8") for path in (root / "derived" / "facets").glob("*.jsonl"))
         if "gone-4" in blob:
             print("SELF\tgone id leaked")
@@ -1011,11 +1280,11 @@ def self_check() -> int:
             print("SELF\tcharacter with web_search missing from nsfw")
             return 1
         hybrid = (root / "derived" / "facets" / "hybrid.jsonl").read_text(encoding="utf-8")
-        if "companion-9" not in hybrid:
-            print("SELF\tartifact plus persona plus weak tools is not hybrid")
+        if "companion-9" in hybrid or "hybrid-6" not in hybrid:
+            print("SELF\tartifact plus weak tools stayed hybrid")
             return 1
         summary = (root / "derived" / "summary.md").read_text(encoding="utf-8")
-        if "utility_sum: 8" not in summary:
+        if "utility_sum: 9" not in summary:
             print("SELF\tmanual summary", summary)
             return 1
         if "manual:1" not in summary.split("persona\t", 1)[1].split("\n", 1)[0]:
@@ -1028,11 +1297,102 @@ def self_check() -> int:
         if "generated_at: 2026-11-26T23:25:01Z" not in index:
             print("SELF\tgenerated_at moved")
             return 1
+        if "preserved: art" not in index.splitlines():
+            print("SELF\tpreserved line dropped", index)
+            return 1
+        studio_manual = (
+            '{"id":"studio-7","facet":"persona","confidence":"low","signals":["manual-studio"],'
+            '"manual":true,"derived_at":"2020-01-01T00:00:00Z"}\n'
+        )
+        (root / "derived" / "manual.jsonl").write_text(studio_manual, encoding="utf-8")
+        if rebuild_facets(root, generated_at=stamp) != 0:
+            print("SELF\tstudio manual rebuild failed")
+            print((root / "errors.log").read_text(encoding="utf-8"))
+            return 1
+        practical = (root / "derived" / "facets" / "practical.jsonl").read_text(encoding="utf-8")
+        persona = (root / "derived" / "facets" / "persona.jsonl").read_text(encoding="utf-8")
+        nsfw = (root / "derived" / "facets" / "nsfw.jsonl").read_text(encoding="utf-8")
+        studio_nsfw = _facet_row(nsfw, "studio-7")
+        if "studio-7" in practical or "studio-7" in persona or studio_nsfw is None or studio_nsfw["confidence"] != "medium":
+            print("SELF\tmanual studio nsfw", studio_nsfw)
+            return 1
+        before = {
+            path.relative_to(root).as_posix(): path.read_bytes()
+            for path in sorted(root.rglob("*"))
+            if path.is_file() and not path.name.endswith(".publishing")
+        }
+        if rebuild_facets(root, generated_at=stamp, crash_before_replace=True) == 0:
+            print("SELF\tcrash published")
+            return 1
+        after = {
+            path.relative_to(root).as_posix(): path.read_bytes()
+            for path in sorted(root.rglob("*"))
+            if path.is_file() and not path.name.endswith(".publishing") and path.name != "errors.log"
+        }
+        before_cmp = {key: value for key, value in before.items() if not key.endswith("errors.log")}
+        if before_cmp != after or list(root.rglob("*.publishing")):
+            print("SELF\tcrash changed files")
+            return 1
+        rows, problem = load_live(root / "shards")
+        if problem:
+            print("SELF\tload", problem)
+            return 1
+        buckets = assign(rows, [], stamp)
+        buckets["practical"][0]["confidence"] = "low"
+        if basis_error(rows, buckets, [], stamp) is None:
+            print("SELF\tmutated bucket accepted")
+            return 1
+    if _rejected_shard(rules_text, {"id": "bad-1", "description": "Writes notes.", "tools": ["calculator"], "sub_agents": [], "category": "coding", "surprise": 1}, "unknown key surprise") != 0:
+        return 1
+    if _rejected_shard(rules_text, {"id": "bad-2", "description": "Writes notes.", "tools": [], "sub_agents": [], "category": "coding", "gone": "true"}, "gone") != 0:
+        return 1
+    with tempfile.TemporaryDirectory() as tmp:
+        lock_root = Path(tmp)
+        first = CatalogLock(lock_root)
+        first.acquire()
+        second = CatalogLock(lock_root)
+        try:
+            second.acquire()
+            print("SELF\tlock did not fail")
+            return 1
+        except RuntimeError as exc:
+            if str(exc) != "WARNING state/run.lock is held":
+                print("SELF\tlock", exc)
+                return 1
+        finally:
+            first.release()
     print("SELF\tok")
+    return 0
+
+
+def _rejected_shard(rules_text: str, row: dict, needle: str) -> int:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / "derived").mkdir()
+        (root / "derived" / "rules.md").write_text(rules_text, encoding="utf-8")
+        (root / "index.md").write_text("generated_at: 2026-11-26T23:25:01Z\n", encoding="utf-8")
+        _write_jsonl(root / "shards" / "demo.jsonl", [row])
+        if rebuild_facets(root, generated_at="2026-11-26T23:25:01Z") == 0:
+            print("SELF\tbad shard published", needle)
+            return 1
+        logged = (root / "errors.log").read_text(encoding="utf-8")
+        if needle not in logged:
+            print("SELF\tbad shard log", needle, logged)
+            return 1
+        if list(root.rglob("*.publishing")):
+            print("SELF\tbad shard left a temp", needle)
+            return 1
     return 0
 
 
 if __name__ == "__main__":
     if "--self-check" in sys.argv:
         raise SystemExit(self_check())
-    raise SystemExit(rebuild_facets())
+    try:
+        with catalog_lock(ROOT):
+            raise SystemExit(rebuild_facets())
+    except RuntimeError as exc:
+        if str(exc) == "WARNING state/run.lock is held":
+            print(exc, file=sys.stderr)
+            raise SystemExit(1)
+        raise

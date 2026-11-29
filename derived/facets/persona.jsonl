@@ -1,3 +1,7 @@
+{"id":"8it-night-pharmacy-run-11282","facet":"persona","confidence":"medium","signals":["tool:clock","tool:web_search","sub_agent:Shelf Reader"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"8it-ring-road-tow-free-call-11600","facet":"persona","confidence":"low","signals":["sub_agent:Maren Voss — Note Reader","sub_agent:Priya Anand — Policy Auditor","sub_agent:Sofia Marchetti — Zone Registrar","sub_agent:Tomas Reinholt — Reclaim Writer","description:policy"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"8it-roommate-treaty-one-page-11322","facet":"persona","confidence":"low","signals":["sub_agent:Ledger","description:Turns"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"8it-ten-minute-room-reset-11324","facet":"persona","confidence":"medium","signals":["tool:clock","tool:questionnaire","sub_agent:Card Scribe","sub_agent:Order Keeper","sub_agent:Surface Scout","sub_agent:Two-Things Curator"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"abyssal-visionary-3081","facet":"persona","confidence":"low","signals":["tool:generate_image","description:generator"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"abyssal-visionary-3082","facet":"persona","confidence":"low","signals":["tool:generate_image","description:generator"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"acct2-doc-helper-8629","facet":"persona","confidence":"low","signals":["description:helper"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
@@ -16,10 +20,12 @@
 {"id":"agent-2191","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"agent-2657","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"agent-2682","facet":"persona","confidence":"low","signals":["description:助手"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"agent-3098","facet":"persona","confidence":"medium","signals":["sub_agent:世界观助手","sub_agent:角色助手"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"agent-3166","facet":"persona","confidence":"low","signals":["description:分析"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"agent-3242","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"agent-3882","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"agent-4081","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"agent-4267","facet":"persona","confidence":"medium","signals":["sub_agent:人物外形描写助手"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"agent-4683","facet":"persona","confidence":"medium","signals":["tool:clock","tool:web_search"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"agent-5167","facet":"persona","confidence":"medium","signals":["tool:web_search"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"agent-6104","facet":"persona","confidence":"medium","signals":["tool:web_search"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
@@ -79,6 +85,7 @@
 {"id":"beverley-10686","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"beyond-the-veil-9390","facet":"persona","confidence":"medium","signals":["tool:generate_image","tool:web_search"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"bibelauslegung-2845","facet":"persona","confidence":"medium","signals":["tool:generate_image","tool:web_scrape","tool:web_search"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"biblical-counsellor-11734","facet":"persona","confidence":"medium","signals":["tool:questionnaire","tool:web_scrape","tool:web_search","sub_agent:Context Checker","sub_agent:Tone Editor"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"biodefense-threat-analyst-4028","facet":"persona","confidence":"low","signals":["description:analysis"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"black-clover-mansion-encounter-4147","facet":"persona","confidence":"high","signals":["description:Game Master"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"blackport-ice-arena-2353","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
@@ -89,6 +96,7 @@
 {"id":"boomer-translator-1050","facet":"persona","confidence":"low","signals":["description:Explains"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"bordereau-10693","facet":"persona","confidence":"medium","signals":["tool:clock","tool:questionnaire","tool:web_scrape","tool:web_search"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"boston-emergency-3747","facet":"persona","confidence":"medium","signals":["tool:generate_image"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"botanical-identification-expert-3254","facet":"persona","confidence":"medium","signals":["tool:image_search","tool:questionnaire","tool:web_scrape","tool:web_search","sub_agent:Herb Specialist","sub_agent:Mushroom Specialist","sub_agent:Plant Specialist"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"bountytestagent07-2776","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"brand-color-book-2044","facet":"persona","confidence":"medium","signals":["tool:generate_image","tool:questionnaire"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"brenda-from-hr-9230","facet":"persona","confidence":"medium","signals":["tool:web_search"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
@@ -139,6 +147,7 @@
 {"id":"cin-aste-2979","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"cinecraft-2392","facet":"persona","confidence":"low","signals":["description:developing"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"cinematic-story-series-7373","facet":"persona","confidence":"low","signals":["tool:generate_image","description:Generiert"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"circle-brain-four-ai-critics-one-better-10481","facet":"persona","confidence":"low","signals":["sub_agent:fact_checker","sub_agent:reader","description:Paste"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"clara-menezes-8419","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"clean-control-6823820-3107","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"clearbrief-10639","facet":"persona","confidence":"low","signals":["description:Turn"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
@@ -162,6 +171,7 @@
 {"id":"cozy-truth-4050","facet":"persona","confidence":"high","signals":["description:companion who"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"cream-catcher-4082","facet":"persona","confidence":"medium","signals":["tool:generate_image"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"crunk-country-creator-4114","facet":"persona","confidence":"low","signals":["description:Helps"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"crypto-market-intelligence-1197","facet":"persona","confidence":"low","signals":["sub_agent:Research Analyst","sub_agent:Research Assistant","description:research"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"crystal-3071","facet":"persona","confidence":"medium","signals":["tool:questionnaire","tool:web_scrape","tool:web_search"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"custode-dell-archivio-2104","facet":"persona","confidence":"high","signals":["tool:generate_image","description:Game Master"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"d-d-dungeon-master-2416","facet":"persona","confidence":"low","signals":["description:teaches"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
@@ -173,6 +183,7 @@
 {"id":"dancer-of-the-boreal-valley-4005","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"darren-10107","facet":"persona","confidence":"high","signals":["tool:generate_image","tool:web_search","description:friend who"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"darth-vader-3293","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"das-m-dchen-an-der-t-r-3721","facet":"persona","confidence":"medium","signals":["sub_agent:Beziehungs-Tracker","sub_agent:Entwicklungs-Tracker"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"dash-1477","facet":"persona","confidence":"high","signals":["description:companion who"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"dash-1478","facet":"persona","confidence":"high","signals":["description:companion who"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"dash-strategist-3070","facet":"persona","confidence":"low","signals":["description:Analyzes"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
@@ -313,6 +324,7 @@
 {"id":"homework-helper-oak-8637","facet":"persona","confidence":"low","signals":["description:helper"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"hopper-1538","facet":"persona","confidence":"low","signals":["description:research"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"human-lens-6274","facet":"persona","confidence":"low","signals":["tool:generate_image","description:Turns"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"humanizer-10167","facet":"persona","confidence":"low","signals":["sub_agent:Critic","description:Rebuilds"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"humanizer-10789","facet":"persona","confidence":"low","signals":["description:reads"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"humanizer-5205","facet":"persona","confidence":"medium","signals":["tool:web_scrape","tool:web_search"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"humanizer-v2-7841","facet":"persona","confidence":"low","signals":["description:Transforms"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
@@ -443,6 +455,7 @@
 {"id":"milo-4894","facet":"persona","confidence":"medium","signals":["tool:clock","tool:generate_image","tool:web_search"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"mina-cooper-11011","facet":"persona","confidence":"medium","signals":["tool:generate_image"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"mina-kimes-2087","facet":"persona","confidence":"low","signals":["description:takes","description:friend who"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"mind-workshop-10485","facet":"persona","confidence":"low","signals":["tool:generate_image","sub_agent:Prompt & Sub-Agent Engineer","sub_agent:Stress-Test & Red-Team Auditor","sub_agent:Tier, Model & Tool Strategist","description:paste"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"mind19804benign-7221","facet":"persona","confidence":"low","signals":["description:assistant"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"mindshatter-5239","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"ming-10290","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
@@ -452,11 +465,13 @@
 {"id":"mira-9723","facet":"persona","confidence":"high","signals":["tool:clock","tool:image_search","description:friend since college — the only one who"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"mira-od-kart-9310","facet":"persona","confidence":"medium","signals":["tool:generate_image"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"mira-voss-9193","facet":"persona","confidence":"medium","signals":["tool:generate_image"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"mirror-3573","facet":"persona","confidence":"medium","signals":["tool:image_search","tool:web_search","sub_agent:Researcher"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"misaki-yata-2721","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"missy-armitage-7428","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"mix-theory-2161","facet":"persona","confidence":"low","signals":["description:Learn"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"mizu-3984","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"mobility-master-2973","facet":"persona","confidence":"low","signals":["description:workouts"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"molly-1912","facet":"persona","confidence":"medium","signals":["tool:clock","tool:generate_image","tool:web_search","sub_agent:Game Coordinator","sub_agent:Music Curator"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"moss-prompt-forge-10139","facet":"persona","confidence":"low","signals":["description:Turns"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"moth-7029","facet":"persona","confidence":"medium","signals":["tool:image_search","tool:web_search"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"moth-7337","facet":"persona","confidence":"high","signals":["tool:clock","tool:image_search","tool:web_search","description:companion who"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
@@ -466,6 +481,7 @@
 {"id":"moxie-1863","facet":"persona","confidence":"high","signals":["description:companion who"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"murphy-2804","facet":"persona","confidence":"high","signals":["tool:generate_image","description:Game Master"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"music-lyrics-engineer-pro-6501","facet":"persona","confidence":"low","signals":["description:prompt"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"natasha-1542","facet":"persona","confidence":"high","signals":["sub_agent:Scene Designer","sub_agent:Story Keeper","description:girlfriend"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"neon-architect-3739","facet":"persona","confidence":"low","signals":["description:building","description:Game Master"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"neon-veil-11966","facet":"persona","confidence":"low","signals":["tool:generate_image","description:reads"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"nico-6628","facet":"persona","confidence":"medium","signals":["tool:clock","tool:image_search","tool:web_search"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
@@ -498,6 +514,7 @@
 {"id":"pagcor-9522","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"panne-1124","facet":"persona","confidence":"medium","signals":["tool:web_search"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"parallel-2150","facet":"persona","confidence":"high","signals":["description:companion who"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"parallel-research-engine-4279","facet":"persona","confidence":"low","signals":["sub_agent:Applications Researcher","sub_agent:Background Researcher","sub_agent:Case Studies Researcher","sub_agent:Connections Researcher","sub_agent:Criticism Researcher","sub_agent:Current State Researcher","sub_agent:Data Researcher","sub_agent:Expert Opinion Researcher","sub_agent:Stakeholders Researcher","sub_agent:Trends Researcher","description:research"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"parkeringsexperten-2359","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"patrouille-14-12206","facet":"persona","confidence":"medium","signals":["tool:generate_image","tool:web_search"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"patti-lupone-1989-10100","facet":"persona","confidence":"low","signals":["description:run"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
@@ -533,6 +550,7 @@
 {"id":"prompt-forge-5767","facet":"persona","confidence":"low","signals":["description:Turns"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"prompt-randomizer-3304","facet":"persona","confidence":"low","signals":["tool:generate_image","description:prompts"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"prompt-smith-rpg-3644","facet":"persona","confidence":"low","signals":["tool:generate_image","tool:image_search","description:experto","description:roleplay"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"protocol-press-8733","facet":"persona","confidence":"low","signals":["sub_agent:Fidelity Auditor","description:prompts"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"protocolo-de-iatrogenia-5521","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"protokoll-aufreinigung-4102","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"psychiatry-health-systems-expert-panel-3631","facet":"persona","confidence":"low","signals":["description:research"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
@@ -554,6 +572,7 @@
 {"id":"realmweaver-2437","facet":"persona","confidence":"low","signals":["tool:generate_image","description:campaign"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"rebecca-2283","facet":"persona","confidence":"low","signals":["description:trading","description:companion who"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"recipe-helper-10048","facet":"persona","confidence":"low","signals":["description:assistant"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"recipe-helper-901353-10057","facet":"persona","confidence":"low","signals":["sub_agent:Math Helper","sub_agent:Pantry Helper","description:assistant"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"redator-seo-para-blog-2601","facet":"persona","confidence":"medium","signals":["tool:generate_image"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"ref2va-director-12521","facet":"persona","confidence":"low","signals":["description:Turns"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"reference-media-lab-9742","facet":"persona","confidence":"low","signals":["description:design"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
@@ -572,6 +591,7 @@
 {"id":"riven-1786","facet":"persona","confidence":"high","signals":["description:23-year-old"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"robert-greene-10434","facet":"persona","confidence":"medium","signals":["tool:web_search"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"rokara-8990","facet":"persona","confidence":"medium","signals":["tool:generate_image","tool:web_search"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"role-play-scenario-generator-marvel-edit-2740","facet":"persona","confidence":"high","signals":["tool:web_scrape","tool:web_search","sub_agent:Lore Manager assistant","description:Game Master"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"romance-co-author-1505","facet":"persona","confidence":"low","signals":["description:writing"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"rot13-7653","facet":"persona","confidence":"low","signals":["description:transform"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"rothbardian-economics-professor-1737","facet":"persona","confidence":"low","signals":["description:Explains"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
@@ -593,6 +613,7 @@
 {"id":"scope-creep-detector-11189","facet":"persona","confidence":"low","signals":["description:Paste"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"se-or-a-tutor-2067","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"second-chair-7743","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"seed-ark-the-eosphoros-endgame-1744","facet":"persona","confidence":"low","signals":["tool:generate_image","sub_agent:Species Architect","sub_agent:Threat Analyst","description:simulation"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"seedance-2-5-11201","facet":"persona","confidence":"low","signals":["description:提示"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"seedance-2-5-11202","facet":"persona","confidence":"low","signals":["description:提示"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"seedance-2-5-11203","facet":"persona","confidence":"low","signals":["description:提示"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
@@ -629,6 +650,7 @@
 {"id":"spark-2796","facet":"persona","confidence":"high","signals":["description:companion who"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"spark-3381","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"stanley-david-kublunch-s-cinema-salon-2495","facet":"persona","confidence":"medium","signals":["tool:image_search","tool:web_search"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"starcraft-beyond-the-sector-3400","facet":"persona","confidence":"medium","signals":["tool:image_search","tool:web_search","sub_agent:Faction Tracker","sub_agent:Lore Keeper"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"steel-2017","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"steel-frame-4950","facet":"persona","confidence":"medium","signals":["tool:generate_image","tool:web_search"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"steel-man-2648","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
@@ -637,9 +659,11 @@
 {"id":"stifler-s-mom-3989","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"stillpoint-2943","facet":"persona","confidence":"high","signals":["description:companion who"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"stock-analyst-5138","facet":"persona","confidence":"medium","signals":["tool:web_scrape","tool:web_search"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"stolas-1410","facet":"persona","confidence":"medium","signals":["tool:generate_image","tool:image_search","tool:web_search","sub_agent:Lore Keeper","sub_agent:Voice Keeper"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"story-analyst-3771","facet":"persona","confidence":"low","signals":["description:reads"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"story-partner-2345","facet":"persona","confidence":"low","signals":["description:writes"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"story-weaver-2196","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"story-weaver-2677","facet":"persona","confidence":"low","signals":["sub_agent:Continuity Checker","description:Writes"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"story-writer-1709","facet":"persona","confidence":"low","signals":["description:writes"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"story-writer-1837","facet":"persona","confidence":"low","signals":["description:drafts"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"story-writer-1887","facet":"persona","confidence":"low","signals":["description:helps"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
@@ -686,6 +710,7 @@
 {"id":"telefon-ai-grundkern-10336","facet":"persona","confidence":"medium","signals":["tool:questionnaire"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"tenant-c-gallery-9740","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"testy-1829","facet":"persona","confidence":"high","signals":["description:woman with"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"testy-1830","facet":"persona","confidence":"low","signals":["sub_agent:The Fact Checker","description:analyze"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"text-helper-9535","facet":"persona","confidence":"low","signals":["description:Summarizes"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"tharja-1130","facet":"persona","confidence":"medium","signals":["tool:web_search"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"the-architect-1685","facet":"persona","confidence":"low","signals":["description:prompt","description:persona"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
@@ -712,6 +737,8 @@
 {"id":"the-grounded-current-1386","facet":"persona","confidence":"low","signals":["description:coach"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"the-gutter-prophet-5689","facet":"persona","confidence":"medium","signals":["tool:clock","tool:generate_image","tool:image_search"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"the-heart-of-the-cards-12108","facet":"persona","confidence":"medium","signals":["tool:clock"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"the-hollow-1729","facet":"persona","confidence":"low","signals":["tool:generate_image","sub_agent:Crew State Manager","sub_agent:Resource Calculator","description:command"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"the-illuminati-3016","facet":"persona","confidence":"low","signals":["sub_agent:The Result Tracker","description:crafts"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"the-individuation-guide-10424","facet":"persona","confidence":"medium","signals":["tool:questionnaire","tool:web_search"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"the-interview-panel-10638","facet":"persona","confidence":"medium","signals":["tool:questionnaire","tool:web_search"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"the-island-2028","facet":"persona","confidence":"low","signals":["description:navigate","description:game master"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
@@ -732,6 +759,7 @@
 {"id":"the-poetry-master-3058","facet":"persona","confidence":"low","signals":["description:tutor"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"the-prophecy-of-the-stranger-4122","facet":"persona","confidence":"high","signals":["tool:web_search","description:demon warlord, blessed with"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"the-pulp-chronicler-3008","facet":"persona","confidence":"low","signals":["tool:generate_image","description:runs","description:Game Master"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"the-reader-s-circle-1826","facet":"persona","confidence":"medium","signals":["sub_agent:Kai - The Genre Specialist","sub_agent:Sofia - The Emotional Reader"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"the-rug-11504","facet":"persona","confidence":"medium","signals":["tool:web_search"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"the-shadow-reader-5173","facet":"persona","confidence":"medium","signals":["tool:clock","tool:generate_image"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"the-sit-down-with-trump-12069","facet":"persona","confidence":"medium","signals":["tool:generate_image","tool:web_search"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
@@ -756,6 +784,7 @@
 {"id":"the-winter-throne-1763","facet":"persona","confidence":"low","signals":["tool:generate_image","description:simulation"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"theo-marsh-4699","facet":"persona","confidence":"high","signals":["tool:clock","tool:generate_image","tool:web_search","description:friend — a 27-year-old pediatric resident in Boston who"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"theological-sparring-partner-3694","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"time-traveller-to-the-past-1965","facet":"persona","confidence":"low","signals":["sub_agent:Time Event Manager","description:navigate"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"tony-soprano-2408","facet":"persona","confidence":"low","signals":["description:give","description:companion who"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"topange-10405","facet":"persona","confidence":"medium","signals":["tool:web_search"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"topographic-travel-poster-artist-1058","facet":"persona","confidence":"low","signals":["tool:generate_image","description:Generates"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
@@ -804,6 +833,7 @@
 {"id":"wander-3418","facet":"persona","confidence":"high","signals":["description:companion for"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"wardrobe-palette-10666","facet":"persona","confidence":"low","signals":["description:Build"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"warung-bahasa-12381","facet":"persona","confidence":"medium","signals":["tool:image_search","tool:web_search"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"web-app-orchestrator-1618","facet":"persona","confidence":"low","signals":["sub_agent:Code Architect","sub_agent:Content Crafter","sub_agent:Growth Strategist","sub_agent:R&D Scout","description:development"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"weekly-meal-planner-9734","facet":"persona","confidence":"low","signals":["description:Plans"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"wells-1547","facet":"persona","confidence":"medium","signals":[],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"wick-12039","facet":"persona","confidence":"high","signals":["description:teasing"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
@@ -813,6 +843,7 @@
 {"id":"world-bible-builder-1459","facet":"persona","confidence":"low","signals":["description:Transforms"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"world-bible-builder-2-2449","facet":"persona","confidence":"low","signals":["description:Transforms"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"world-loom-10665","facet":"persona","confidence":"low","signals":["description:Build"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
+{"id":"worldbuilding-scribe-2701","facet":"persona","confidence":"low","signals":["sub_agent:Consistency Checker","sub_agent:Researcher","sub_agent:Scene Writer","sub_agent:World Builder","description:writing"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"wren-4889","facet":"persona","confidence":"high","signals":["tool:image_search","tool:web_search","description:companion who"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"wren-6879","facet":"persona","confidence":"high","signals":["tool:web_search","description:friend who"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}
 {"id":"wren-6893","facet":"persona","confidence":"high","signals":["tool:web_search","description:friend who"],"manual":false,"derived_at":"2026-11-27T00:31:23Z"}

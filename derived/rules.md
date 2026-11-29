@@ -5,40 +5,97 @@ rules_date: 2026-11-27
 
 Действует v2. Текст v1 ниже не удалён. Где разделы расходятся, верна v2. Схема строки, пути и набор фасетов те же.
 
-Правила описывают `derive.py`. Любое изменение списка или регулярного выражения требует новой версии и новой даты здесь и в `RULES_VERSION` / `RULES_DATE`. Пока версия та же, повторный прогон обязан дать те же байты.
+Правила описывают `derive.py`. Раздел v2 самодостаточен: списки артефактов и ролей лежат в нём. Прогон читает первые пять строк и сверяет sha256 раздела v2, от строки `## v2` до строки `## v1`, с `RULES_V2_SHA256`. Пока этот хеш, шарды и `generated_at` те же, повторный прогон обязан дать те же байты.
 
-`derived_at` в каждой строке равен `generated_at` из `index.md` на момент этой пересборки.
+`derived_at` в каждой строке равен `generated_at` из `index.md`. Метку поднимает только `build.py`. Этот слой её не меняет.
 
 ## v2
 
+rules: v2
+rules_date: 2026-11-27
+
 ### nsfw
 
-`high`, дополнительно к маркерам v1, если выражение стоит отдельным словом, а не внутри другого: `adult content`, `nsfw-art`, `spicy`, `lewd`, `sensual massage`, `ню`, `обнажён` и словоформы на `обнажен` / `обнажён`, `взрослый контент` с падежами, `18 плюс`. `explicit` и `uncensored` по-прежнему требуют соседний взрослый контекст. Список подавления в `high` не участвует.
+`high`, если выражение стоит отдельным словом, а не внутри другого: `NSFW`, `18+`, `erotic` / `erotica`, `hentai`, `nude` / `nudes` / `nudity` / `naked`, `porn` / `pornography` / `pornographic`, `xxx`, `без цензуры`, `эротическ`, `хентай`, `порно`, `adult content`, `nsfw-art`, `spicy`, `lewd`, `sensual massage`, `ню`, `обнажён` и словоформы на `обнажен` / `обнажён`, `взрослый контент` с падежами, `18 плюс`. `explicit` и `uncensored` требуют соседний взрослый контекст и сами по себе `high` не ставят. Список подавления в `high` не участвует.
 
-`medium` больше не требует, чтобы все тулы были из образного набора.
+`medium` не требует, чтобы все тулы были из образного набора. У `practical` ступени `medium` нет.
 
 - Есть образный тул (`generate_image`, `edit_image`, `image_search` или `upscale_image`) и utility равен `persona` или `hybrid`. Прочие тулы не мешают.
 - Либо `category` равна `characters` или `entertainment` и utility равен `persona`. Тулы не важны.
 
 В `signals`: `tool:<type>` сработавших образных тулов, `utility:<значение>`, а для второго пути ещё `category:<slug>`.
 
-`low`: в описании есть и внешность, и сцена, и utility равен `persona`. Отсутствие рабочей функции больше не требуется. Старшая уверенность остаётся в строке, в `signals` пишутся все сработавшие признаки.
+`practical` попадает в nsfw только по маркеру `high`.
 
-Подавление. Слова `sfw`, `family-friendly`, `kids`, `children`, `logo`, `brand`, `packaging`, `poster`, `infographic`, `thumbnail` не являются взрослыми маркерами и сами `nsfw` не ставят. Если utility равен `practical` и маркера `high` нет, `medium` не ставится: практический арт-инструмент без взрослого маркера в фасет не входит. Если у такой записи при этом нет и этих слов, а правило всё же дало ступень ниже `high`, уверенность опускается до `low`, строка не пропадает молча. По текущим ступеням `medium` и `low` у `practical` не возникают, поэтому опускать нечего.
+Отдельно `low`: в описании есть и внешность, и сцена, и нет слова подавления. Utility на эту ступень не влияет, рабочая функция тоже. Старшая уверенность остаётся в строке, в `signals` пишутся все сработавшие признаки. Такая строка `low` не удаляется.
+
+Подавление опускает до `low`, а не удаляет запись. Слова `sfw`, `family-friendly`, `kids`, `children`, `logo`, `brand`, `packaging`, `poster`, `infographic`, `thumbnail` не являются взрослыми маркерами и сами `nsfw` не ставят. Если слово подавления есть, ступень `low` не ставится. Практический арт-инструмент без маркера `high` и без пары «внешность и сцена» в фасет не входит.
+
+Внешность: `sexy`, `flirty`, `lingerie`, `cleavage`, `bikini`, `curves`, `crop top`, `seductive`, `sensual`, `thighs`, `breast`, `braided hair`, `shirtless`. Сцена: `role-play`, `scenario`, `bedroom`, `date night`, `in-character`, `fantasy`.
 
 ### utility
 
-`C` означает тул из `STRONG_TOOLS` или рабочую роль. Одни `WEAK_TOOLS` контур не подтверждают. `generate_image` и `image_search` не входят ни в один из списков. Тул вне обоих списков, включая `get_user_balance`, контур тоже не подтверждает.
+`C` означает только тул из `STRONG_TOOLS`. Рабочая роль контур не подтверждает. Она остаётся сигналом и пишется в `signals` на любом фасете. Одни `WEAK_TOOLS` контур не подтверждают. `generate_image` и `image_search` не входят ни в один из списков. Тул вне обоих списков, включая `get_user_balance`, контур тоже не подтверждает.
 
 `STRONG_TOOLS`: `calculator`, `context_grep`, `crypto_market_data`, `html_sandbox_render`, `html_sandbox_readme`, `mermaid_diagram`, `generate_video_v2`, `edit_image`, `upscale_image`, `location_fetch`, `weather_fetch`, `currency_conversion`, `unit_conversion`.
 
 `WEAK_TOOLS`: `web_search`, `web_scrape`, `clock`, `questionnaire`.
 
-Таблица v1 сохраняется, но уверенность `high` даёт только STRONG-тул. Рабочая роль без STRONG даёт `medium`.
+`A` — найден артефакт. `P` — найдена персона. Артефакт — первый латинский токен описания из `ARTIFACT_WORDS` либо более ранний фрагмент из `OTHER_ARTIFACT`. Персона — самое раннее совпадение: возраст `\d{1,2} years old`; `wife`, `husband`, `girlfriend`, `boyfriend`, `waifu`, `mommy`, `daddy`, `princess`; `friend|girl|boy|woman|man|mom|mother|dad|father|android|vampire|elf|witch|wizard|demon|angel|kitsune|catgirl|maid|amma` и в пределах 48 символов без точки `who` или `with`; `tease`, `teasing`, `banter`, `flirt`, `flirty`, `double-text`, `in-character`, `role-play`, `roleplay`; `personality`, `persona`, `deadpan`, `catchphrase`; `texts like`, `speaks like`, `talks like`, `stay in character`; `your lover`, `steady lover`, `warm lover`, `lover who`; `companion who`, `companion for`; `game master`; `confidant`; `psychologist`. Окно персоны — 48 символов.
 
-- Есть артефакт и персона, STRONG и рабочей роли нет, а WEAK есть: `hybrid`, `medium`. В `signals` пишется `tool:weak` и `tool:<type>` каждого WEAK. Это обе стороны сразу, а не практическая запись.
-- Есть артефакт, персоны нет, STRONG и рабочей роли нет, а WEAK есть: `practical`, `medium`. В `signals`: `tool:weak` и те же тулы.
-- Нет ни STRONG, ни артефакта: `persona`, даже если WEAK есть. Уверенность как в v1: `high`, если найдена персона, иначе `medium`.
+Рабочая роль — имя `sub_agents`, у которого латинский токен входит в `ROLE_WORDS`, либо в имени есть `助手`, `助理`, `审核`, `编辑`. Имя самого mind не используется.
+
+- `C` и `A` и `P` → `hybrid`, `high`.
+- `C` и `A` → `practical`, `high`.
+- `C` и `P`, без `A` → `hybrid`, `medium`.
+- `C` без `A` и без `P` → `practical`, `low`.
+- `A` и есть хотя бы один `WEAK`, и нет `C` → `practical`, `medium`, даже если персона тоже найдена. В `signals`: `tool:weak` и `tool:<type>` каждого WEAK.
+- `A` без `C` и без WEAK → `persona`, `low`.
+- Нет `C` и нет `A`, персона есть → `persona`, `high`, даже если WEAK есть.
+- Нет `C`, нет `A` и нет персоны → `persona`, `medium`, даже если WEAK есть.
+
+Порядок `signals`: `tool:<type>` тулов `C` по алфавиту; если `C` нет и фасет не `persona`, но WEAK есть — сначала `tool:weak`, затем эти тулы по алфавиту; для `persona` в `tool:` попадают `generate_image`, `image_search` и WEAK; затем `sub_agent:<имя>` каждой рабочей роли; `description:<фрагмент>` артефакта, если он участвовал; `description:<фрагмент>` персоны для `hybrid` и для `persona`.
+
+Темы и nsfw считаются по итоговой utility: ручная, если для id она есть, иначе машинная.
+
+### Списки v2
+
+ARTIFACT_WORDS:
+write writes writing draft drafts drafting generate generates generating generation build builds building analyze analyse analyzes analyses analyzing analysing analysis review reviews reviewing calculate calculates calculator calculation research researches researcher design designs designer designing plan plans planned planning planner prompt prompts prompting code coding coder translate translates translating translation translator summarize summarise summarizes summarises summarizing summarising summary audit audits auditor auditing report reports reporting checklist checklists workflow workflows template templates optimize optimise optimizes optimisation optimization convert converts converting conversion extract extracts extracting compare compares comparing comparison forecast forecasts forecasting budget budgets budgeting schedule schedules scheduling scheduler tutor tutors tutoring teach teaches teaching explain explains explaining coach coaches coaching track tracks tracking tracker monitor monitors monitoring diagram diagrams render renders rendering edit edits editing editor price prices pricing trade trades trading trader invest invests investing investment recipe recipes itinerary itineraries workout workouts outline outlines script scripts scripting caption captions lyric lyrics dashboard dashboards refactor refactors refactoring document documents documentation roadmap roadmaps quiz quizzes lesson lessons verify verifies verifying verification pipeline pipelines automate automates automating automation dataset datasets contract contracts compliance debug debugs debugging deploy deploys deploying deployment scrape scrapes scraping create creates creating craft crafts crafting transform transforms transforming guide guides guiding produce produces producing deliver delivers delivering draw draws drawing assist assists assisting assistant helper helpers engine engines strategy strategist campaign campaigns logistics objective objectives decision decisions policy policies insurance insurer claim claims exhibition exhibit exhibits wardrobe dress dresses dressing cost costs costing mount mounts mounting renovate renovation restore restores restoration illustrate illustration illustrations compose composes composing invoice invoices reconcile reconciliation simulate simulation migrate migration classify classification navigate navigation identify identifies identifying reconstruct reconstructs reconstruction develop develops developing development parse parses parsing proposal proposals curriculum citation citations spreadsheet spreadsheets statistic statistics regulation regulations competitor competitors flashcard flashcards homework poster posters thumbnail thumbnails storyboard storyboards help helps helping helped turn turns turning turned give gives giving gave take takes taking taken paste pastes pasting rebuild rebuilds rebuilding print prints printing diagnose diagnoses diagnostic diagnostics generator generators learn learns learning upload uploads uploading quote quotes quoting command commands invoke invokes invoking engineer engineers engineering mechanic electrician scholar scholars mentor mentors mentoring return returns returning run runs running read reads reading arithmetic generiert erzeugt erstellt schreibt entwirft genera escribe ayuda analista experto experta genere ecrit aide
+
+OTHER_ARTIFACT:
+генерир
+помощ
+анализ
+перевод
+договор
+провер
+созда
+аудит
+эксплойт
+реверс
+助手
+生成
+设计
+設計
+提示
+分析
+翻译
+翻譯
+审核
+检查
+檢查
+
+ROLE_WORDS:
+analyst reader auditor worker editor reviewer researcher clerk scout architect builder tester verifier checker keeper tracker helper designer strategist crafter engineer registrar arbiter ledger pricer examiner reconstructor specialist assessor manager assistant calculator adjudicator reconciler planner operator scribe curator coordinator counsel accountant trader broker coach tutor instructor critic writer author developer programmer investigator journalist translator interpreter chef scheduler dispatcher controller supervisor helfer assistent
+
+CJK_ROLES:
+助手
+助理
+审核
+编辑
+
+Тематические фасеты от `osint` до `roleplay` этим разделом не заменяются. Их текст ниже остаётся нормой.
 
 ## v1
 
@@ -59,7 +116,7 @@ rules_date: 2026-11-27
 
 `confidence` — одно из `high`, `medium`, `low`.
 
-`derived/facets/<facet>.jsonl` содержит только машинные строки (`manual` равен `false`). Ручные строки лежат в `derived/manual.jsonl` и в файлы фасетов не копируются. Счётчик в `summary.md` равен сумме машинных и ручных строк. `signals` — что именно сработало, дословно: фрагмент описания не длиннее 120 символов, пробелы схлопнуты.
+`derived/facets/<facet>.jsonl` содержит только машинные строки (`manual` равен `false`). Ручные строки лежат в `derived/manual.jsonl` и в файлы фасетов не копируются. Счётчик в `summary.md` равен сумме машинных и ручных строк. Строка фасета: счётчик, доля, ссылка, затем `high:`, `medium:`, `low:` и `manual:`. `signals` — что именно сработало, дословно: фрагмент описания не длиннее 120 символов, пробелы схлопнуты.
 
 ## utility
 
@@ -165,7 +222,7 @@ rules_date: 2026-11-27
 
 Строка с `"manual": true` при пересборке правилами не переписывается. Меняются только счётчики.
 
-Если у id есть ручной utility (`practical`, `persona` или `hybrid`), машинная utility-строка этого id не пишется: сумма трёх фасетов остаётся равной числу живых записей, ручная побеждает. Ручной topic подавляет машинную строку того же id и того же фасета. Другие машинные фасеты этого id остаются.
+Если у id есть ручной utility (`practical`, `persona` или `hybrid`), машинная utility-строка этого id не пишется: сумма трёх фасетов остаётся равной числу живых записей, ручная побеждает. Темы и nsfw этого id считаются по итоговой utility: ручной, если она есть, иначе машинной. Ручная строка темы подавляет только пару этого id и этого фасета.
 
 id, которого больше нет среди живых записей, из `manual.jsonl` удаляется. Иначе фасет сослался бы на id вне шардов. Остальные строки сохраняются байт в байт, включая их собственный `derived_at`. Пустой `manual.jsonl` допустим и пересборкой не заполняется выдуманными метками.
 
@@ -177,11 +234,13 @@ id, которого больше нет среди живых записей, �
 
 Повтор при тех же шардах, той же версии правил и том же `generated_at` не меняет байты `derived/facets/*.jsonl` и `derived/summary.md`. Этот файл прогон не перезаписывает.
 
-Перед заменой файлов каждый id машинной строки и каждая оставшаяся ручная строка должны существовать в живых шардах, а utility должен покрывать каждую живую запись ровно один раз. Иначе в `errors.log` пишется строка `derived`, новые фасеты не публикуются, прежние файлы не трогаются.
+Перед заменой файлов каждый id машинной строки и каждая оставшаяся ручная строка должны существовать в живых шардах, а utility должен покрывать каждую живую запись ровно один раз. Публикация пишет временный файл рядом с целевым, перечитывает его и меняет местами через `os.replace`. Иначе в `errors.log` пишется строка `derived`, новые фасеты не публикуются, прежние файлы не трогаются.
 
 Официальные категории и `shards/*.jsonl` этот слой не меняет.
 
 ## Списки
+
+Нормативная копия списков — раздел v2. Ниже архивная копия.
 
 `ARTIFACT_WORDS`, латинские токены без учёта регистра:
 
